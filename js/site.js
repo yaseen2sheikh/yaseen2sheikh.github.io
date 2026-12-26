@@ -53,15 +53,14 @@
   /* ---------- shared pieces ---------- */
   const nav = (inner) => `
     <header class="nav">
-      <a class="nav-l nav-name" href="${U.home}"><b>${esc(S.name.full)}</b><span class="dim">${esc(S.role || "")}</span></a>
+      <div class="nav-l"><span class="dim">${esc(S.location.city)}/</span><span ${inner ? "data-date" : "data-clock"}></span></div>
       ${inner
         ? '<button class="close" data-menu-close aria-label="Close menu">&times;</button>'
         : '<button class="dots" data-menu-open aria-label="Open menu"><i></i><i></i><i></i><i></i></button>'}
       <div class="nav-r">
         ${S.links.tel ? `<a class="nav-call" href="tel:${esc(S.links.tel)}" aria-label="Call ${esc(S.links.phone)}">${icon.phone}<span>${esc(S.links.phone)}</span></a>` : ""}
         ${S.links.resume ? `<a class="pill nav-cv" href="${esc(S.links.resume)}" target="_blank" rel="noopener">Resume</a>` : ""}
-        <a class="nav-mail" href="mailto:${esc(S.links.email)}">${esc(S.links.email)}</a>
-        <a class="pill solid nav-contact" href="${U.contact}">Contact</a>
+        <a class="pill solid nav-contact" href="${U.contact}">Contact now</a>
       </div>
     </header>`;
 
@@ -125,29 +124,12 @@
       <div class="lb-bar label"><span data-lb-title></span>${SPA ? "" : `<a class="dim" data-lb-open target="_blank" rel="noopener">Open in new tab ${icon.up}</a>`}</div>
     </div>`;
 
-  const band = () => `
-    <div class="band fx">
-      <div><h3 class="h-sm">${esc(S.band.line)}</h3><p class="body">${esc(S.band.sub)}</p></div>
-      <div class="band-act">
-        <a class="pill solid" href="mailto:${esc(S.links.email)}?subject=${encodeURIComponent("A film for our launch")}">Email me</a>
-        <button class="pill" type="button" data-copy="${esc(S.links.email)}"><span>Copy email</span></button>
-        ${S.links.linkedin ? `<a class="pill" href="${esc(S.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
-      </div>
-    </div>`;
-  const dock = () => `
-    <nav class="dock" aria-label="Contact">
-      <a class="dock-main" href="mailto:${esc(S.links.email)}?subject=${encodeURIComponent("A film for our launch")}">${icon.mail}<span>Email me</span></a>
-      ${S.links.whatsapp ? `<a href="${esc(S.links.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`
-        : S.links.linkedin ? `<a href="${esc(S.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`
-        : `<a href="${esc(S.links.instagram)}" target="_blank" rel="noopener">Instagram</a>`}
-      <a href="${U.work}">Work</a>
-    </nav>`;
   const giant = () => `<div class="giant" data-fit><span>${esc(S.name.big)}</span></div>`;
 
   const cta = () => `
     <section class="cta">
       <h2 class="h-xl fx">${S.cta.title.map(esc).join("<br>")}</h2>
-      <a class="pill solid fx" href="mailto:${esc(S.links.email)}">Email me</a>
+      <a class="pill solid fx" href="${U.contact}">Contact now</a>
       <div class="cta-row">
         <div class="label fx">Based in ${esc(S.location.city)},<br><span class="dim">${esc(S.location.country)}</span></div>
         <div class="cta-media fx ${S.cta.media.cut ? "poster" : ""}" style="--c:${esc(S.cta.media.color || "#111")}">${S.cta.media.cut ? `<img src="${esc(S.cta.media.cut)}" alt="${esc(S.cta.media.alt || "")}" loading="lazy">` : media(S.cta.media)}</div>
@@ -207,112 +189,223 @@
 
   /* ---------- pages ---------- */
   const home = () => {
-    const bySlug = (x) => S.projects.find((p) => p.slug === x);
-    const H = S.hero;
-    const sel = S.portfolio.home.map(bySlug).filter(Boolean);
-    const LF = S.launch.films.map(bySlug).filter(Boolean);
-    const SH = S.shorts.home.map(bySlug).filter(Boolean);
-    const allReels = S.brandReels.brands.flatMap((b) => b.reels.map((r) => ({ ...r, brand: b.name })));
-    const BR = S.brandReels.home.map((id) => allReels.find((r) => r.video.includes("/" + id + ".mp4"))).filter(Boolean);
-    const wcard = (p, cls = "") => `
-      <article class="wcard fx ${cls}">
-        ${p.link
-          ? `<a class="wcard-media"${opens(p.link, p.title)} data-cursor>${media({ ...p.card, alt: p.title })}${tag(watchLabel(p.link, p))}</a>`
-          : `<a class="wcard-media" href="${U.proj(p.slug)}" data-cursor>${media({ ...p.card, alt: p.title })}</a>`}
-        <a class="wcard-cap" href="${U.proj(p.slug)}">
-          <div><h3>${esc(p.title)}</h3><p class="label dim">${esc(p.category)} · ${esc(p.year)}</p></div>
-          ${p.proof ? `<p class="wcard-proof">${esc(p.proof)}</p>` : ""}
-          <span class="arrow">${icon.arrow}</span>
-        </a>
-      </article>`;
-    const tall = (title, sub, m, link) => `
-      <a class="tcard fx"${opens(link, title)} data-cursor>
-        ${media({ ...m, alt: title })}
-        <div class="tcard-cap"><b>${esc(title)}</b>${sub ? `<span class="label dim">${esc(sub)}</span>` : ""}</div>
-        ${tag("Play")}
-      </a>`;
-    const chip = (c) => `<span class="cl${c.logo ? " has-logo" : ""}">${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy">` : `<b>${esc(c.name)}</b>`}${c.note ? `<small>${esc(c.note)}</small>` : ""}</span>`;
-    return `
-      <section class="hero2">
-        <video class="hero2-v" src="${esc(H.video)}" poster="${esc(H.poster)}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-        <div class="hero2-shade"></div>
-        <div class="hero2-copy">
-          <p class="label hero2-kick">${esc(H.kicker)}</p>
-          <h1>${H.lines.map((l) => `<span><b>${esc(l)}</b></span>`).join("")}</h1>
-          <p class="hero2-sub">${esc(H.sub)}</p>
-          <div class="hero2-cta">
-            <a class="pill solid" href="#portfolio">See the work</a>
-            <a class="pill" href="mailto:${esc(S.links.email)}">Email me</a>
-          </div>
-        </div>
-      </section>
+    const bySlug = (s) => S.projects.find((p) => p.slug === s);
+    const P = ((S.portfolio.home || []).map(bySlug).filter(Boolean).length ? S.portfolio.home.map(bySlug).filter(Boolean) : S.projects).slice(0, 5);
 
-      <section class="section proof-sec">
-        <div class="proof">${S.proof.map((x) => `<div class="fx"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>
-        <div class="clients2 fx">${S.clients.groups.map((g) => `<div class="cl-row"><span class="label dim">${esc(g.name)}</span><div class="cl-list">${g.items.map(chip).join("")}</div></div>`).join("")}</div>
-      </section>
-
-      <section class="section" id="portfolio">
-        ${labelRow(S.portfolio.label)}
-        <div class="folio-head"><h2 class="h-xl fx">${S.portfolio.title.map(esc).join("<br>")}</h2><p class="fx">${esc(S.portfolio.sub)}</p></div>
-        <div class="wgrid">${sel.map((p, i) => wcard(p, i === 0 ? "lead" : "")).join("")}</div>
-        <div class="sec-more fx"><a class="link-up" href="${U.work}">All work ${icon.up}</a></div>
-        ${band()}
-      </section>
-
+    const L = S.launch, LF = L ? L.films.map(bySlug).filter(Boolean) : [];
+    const launchSec = !L ? "" : `
       <section class="section launch" id="launch">
-        ${labelRow(S.launch.label)}
-        <div class="folio-head"><h2 class="h-xl fx">${S.launch.title.map(esc).join("<br>")}</h2><p class="fx">${esc(S.launch.sub)}</p></div>
-        <div class="lgrid">
+        ${labelRow(L.label)}
+        <div class="folio-head">
+          <h2 class="h-xl fx">${L.title.map(esc).join("<br>")}</h2>
+          <p class="fx">${esc(L.sub)}</p>
+        </div>
+        <div class="ai-stats">${L.stats.map((x) => `<div class="ai-stat fx"><b>${esc(x.value)}</b><span class="label dim">${esc(x.label)}</span></div>`).join("")}</div>
+        <div class="ai-grid">
           ${LF.map((p, i) => `
-          <article class="lcard fx${i === 0 ? " lead" : ""}" style="--i:${i}">
-            <a class="lcard-media"${opens(p.link, p.title)} data-cursor>${media({ ...p.card, alt: p.title })}${tag(p.extra ? "Play film 1 of 2" : "Play film")}</a>
-            <a class="lcard-cap" href="${U.proj(p.slug)}">
-              <h3>${esc(p.short || p.title)}</h3>
-              <p>${esc(p.why || p.subtitle)}</p>
+          <article class="ai-card fx" style="--i:${i}">
+            <a class="ai-media"${opens(p.link, p.title)} data-cursor>
+              ${media({ ...p.card, alt: p.title })}
+              <span class="ai-n label">${String(i + 1).padStart(2, "0")}<i>/${String(LF.length).padStart(2, "0")}</i></span>
+              ${tag("Play film")}
+            </a>
+            <a class="ai-cap" href="${U.proj(p.slug)}">
+              <h3>${esc(p.title)}</h3>
               <span class="label dim">${esc((p.format || "").split(" · ").slice(1).join(" · "))}</span>
+              <span class="arrow">${icon.arrow}</span>
             </a>
           </article>`).join("")}
         </div>
-        <p class="launch-note fx">${esc(S.launch.note)}</p>
+        <div class="ai-how fx">
+          <h3 class="h-sm">${esc(L.stepsTitle)}</h3>
+          <ol class="ai-steps">${L.steps.map((x, i) => `<li><span class="label dim">${String(i + 1).padStart(2, "0")}</span><b>${esc(x.h)}</b><p>${esc(x.p)}</p></li>`).join("")}</ol>
+          <p class="ai-note">${esc(L.note)}</p>
+        </div>
+        <div class="sec-more fx"><a class="link-up" href="${U.filter("launch")}">All eight films ${icon.up}</a></div>
+      </section>`;
+    const layout = ["full-tablet", "full-tablet", "", "", "full"];
+    const year = new Date().getFullYear();
+    /* reference layout: thread and milestone cards fill a whole column, short messages stack two per column */
+    const wallCols = [];
+    let pend = null;
+    S.slack.items.forEach((c) => {
+      if (c.thread || c.big) wallCols.push([c]);
+      else if (pend) { pend.push(c); pend = null; }
+      else { pend = [c]; wallCols.push(pend); }
+    });
+    const colHtml = (col) => `<div class="wcol ${col.length === 1 ? "tall" : ""}">${col.map(slackCard).join("")}</div>`;
+    const wallTrack = () => `<div class="track">${[...wallCols, ...wallCols].map(colHtml).join("")}</div>`;
+    const clip = (m) =>
+      m.link
+        ? `<a class="clip ${m.wide ? "wide" : ""}" href="${esc(m.link)}"${/^https?:/.test(m.link) ? ' target="_blank" rel="noopener"' : ""} data-cursor>${media(m)}<span class="clip-tag label">${esc(m.tag || "Watch")} ${icon.up}</span></a>`
+        : `<div class="clip ${m.wide ? "wide" : ""}">${media(m)}</div>`;
+    const ph = S.about.photos || [];
+    const handles = ["tl", "tc", "tr", "ml", "mr", "bl", "bc", "br"].map((h) => `<i class="hd ${h}"></i>`).join("");
+    const comp = `
+          <div class="comp" data-comp>
+            <div class="comp-stage">
+              ${ph.map((p, i) => `
+              <figure class="layer ${p.cut ? "cut" : "duo"}" data-layer="${i}" style="--pos:${esc(p.pos || "50% 35%")};--c:${esc(p.color || "#c6ff3a")};--n:${(p.word || S.name.big).length}">
+                <div class="poster-bg">
+                  ${p.cut ? "" : `<img src="${esc(p.src)}" alt="${esc(S.name.full)}, ${esc(p.name)}" loading="lazy">`}
+                  <div class="poster-meta label"><span>Poster 0${i + 1}</span><span>${esc(S.location.city)} &copy;${year}</span></div>
+                  <div class="poster-word" aria-hidden="true">${Array(3).fill(`<i>${esc(p.word || S.name.big)}</i>`).join("")}</div>
+                </div>
+                ${p.cut ? `<div class="poster-fig"><img src="${esc(p.cut)}" alt="${esc(S.name.full)}, ${esc(p.name)}" loading="lazy"></div>` : ""}
+                <figcaption class="label"><span>L0${i + 1} // ${esc(p.name)}</span><span class="grade"></span></figcaption>
+              </figure>`).join("")}
+              <div class="comp-ui" aria-hidden="true">${handles}<i class="anchor"></i></div>
+            </div>
+            <div class="tl" aria-hidden="true">
+              <div class="tl-head label"><span data-tc>00:00:00:00</span><span class="dim">Comp 01 // ${esc(S.name.big)}</span><span class="dim">24 fps</span></div>
+              <div class="tl-body">
+                ${ph.map((p, i) => `
+                <div class="tl-row" data-row="${i}" style="--c:${esc(p.color || "#fff")}">
+                  <span class="label">0${i + 1} ${esc(p.name)}</span>
+                  <div class="tl-lane"><i class="tl-clip" style="left:${(i * 100) / ph.length}%;width:${100 / ph.length}%"><b></b><b></b></i></div>
+                </div>`).join("")}
+                <div class="tl-over"><i class="tl-play" data-play></i></div>
+              </div>
+            </div>
+          </div>`;
+    const brandCard = (b) => `<div class="brand${b.logo ? " has-logo" : ""}${b.wide ? " wide" : ""}" style="--bc:${esc(b.color || "#222")}">${b.logo ? `<span class="lg"><img class="lg-w" src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" draggable="false"></span>` : `<b>${esc(b.name)}</b>`}<span class="label">${esc(b.name)}</span></div>`;
+    const brandList = S.brands.map((b) => (typeof b === "string" ? { name: b } : b));
+    return `
+      <section class="hero">
+        <div class="hero-grid"><canvas></canvas></div>
+        <div class="hero-copy"><h1>${S.heroLines.map((l) => `<span><b>${esc(l)}</b></span>`).join("")}</h1></div>
+        ${S.showreel ? `<a class="hero-reel" href="${esc(S.showreel.src)}" data-play="${esc(S.showreel.src)}" data-title="${esc(S.name.full)} — Showreel" data-cursor><i>${icon.play}</i><span>${esc(S.showreel.label)}</span><small>${esc(S.showreel.note || "")}</small></a>` : ""}
+        <p class="hero-tag">${esc(S.tagline)}</p>
+      </section>
+
+      <section class="name-block">
+        ${giant()}
+        <div class="facts label">
+          <div class="fx">${icon.pin}${esc(S.location.city)},<br><span class="dim">${esc(S.location.country)}</span></div>
+          <div class="fx">${icon.globe}${esc(S.availability[0])}<br><span class="dim">${esc(S.availability[1])}</span></div>
+          <div class="fx">${icon.badge}${esc(S.roles[0])}<br><span class="dim">${esc(S.roles[1])}</span></div>
+        </div>
+        ${S.heroPhoto ? `<div class="hero-media hero-photo" data-parallax><img src="${esc(S.heroPhoto)}" alt="${esc(S.name.full)}" loading="eager"></div>` : ""}
+      </section>
+
+      <section class="section clients">
+        ${labelRow(S.intro.label)}
+        <div class="ticker"><div class="track">${[...brandList, ...brandList].map(brandCard).join("")}</div></div>
+      </section>
+      ${launchSec}
+
+      <section class="section" id="portfolio">
+        ${labelRow(S.portfolio.label)}
+        <div class="folio-head">
+          <h2 class="h-xl fx">${S.portfolio.title.map(esc).join("<br>")}</h2>
+          <p class="fx">${esc(S.portfolio.sub)}</p>
+        </div>
+        <div class="cards">${P.map((p, i) => card(p, i, P.length, layout[i])).join("")}</div>
+        <div class="sec-more fx"><a class="link-up" href="${U.work}">All work ${icon.up}</a></div>
       </section>
 
       <section class="section" id="shorts">
         ${labelRow(S.shorts.label)}
-        <div class="folio-head"><h2 class="h-xl fx">${S.shorts.title.map(esc).join("<br>")}</h2><p class="fx">${esc(S.shorts.sub)}</p></div>
-        <div class="trow" data-count="${SH.length}">${SH.map((p) => tall(p.title, "", p.card, p.link)).join("")}</div>
-        <div class="sec-more fx"><a class="link-up" href="${U.filter("short")}">All Shorts ${icon.up}</a></div>
-      </section>
-
-      <section class="section" id="brands">
-        ${labelRow(S.brandReels.label)}
-        <div class="folio-head"><h2 class="h-xl fx">${S.brandReels.title.map(esc).join("<br>")}</h2><p class="fx">${esc(S.brandReels.sub)}</p></div>
-        <div class="trow six" data-count="${BR.length}">${BR.map((r) => tall(r.title, r.brand, r, r.full)).join("")}</div>
-        <div class="sec-more fx"><a class="link-up" href="${SPA ? "#work" : "work.html#brandwork"}">All brand work ${icon.up}</a></div>
-      </section>
-
-      <section class="section about2" id="about">
-        ${labelRow(S.about.label)}
-        <div class="about2-grid">
-          <div class="about2-photo fx"><img src="${esc(S.about.photo.src)}" alt="${esc(S.about.photo.alt)}" loading="lazy"></div>
-          <div class="about2-text">
-            <h2 class="about2-h fx">${esc(S.about.heading)}</h2>
-            ${S.about.paragraphs.map((x) => `<p class="body fx">${esc(x)}</p>`).join("")}
-            <div class="fx">${reach()}</div>
-          </div>
+        <div class="folio-head">
+          <h2 class="h-xl fx">${S.shorts.title.map(esc).join("<br>")}</h2>
+          <p class="fx">${esc(S.shorts.sub)}</p>
         </div>
-        <div class="split exp2" id="experience"><h2 class="h-md fx">${esc(S.experience.title)}</h2><div class="xrows">${S.experience.items.map((r) => `
-          <div class="xrow fx"><span class="label dim">${esc(r.years)}</span><div><h3>${esc(r.role)}</h3><p class="label">${esc(r.company)}</p></div><p class="body">${esc(r.text)}</p></div>`).join("")}</div></div>
-        <div class="split built"><h2 class="h-md fx">${esc(S.built.title)}</h2><div class="xrows">${S.built.items.map((r) => `
-          <div class="xrow fx"><span class="label dim">${esc(r.role)}</span><div><h3>${esc(r.name)}</h3></div><p class="body">${esc(r.text)}</p></div>`).join("")}</div></div>
+        <div class="strips fx" data-strips>
+          ${S.shorts.items.map((m, i) => `
+          <a class="strip ${i === 0 ? "open" : ""}"${opens(m.link, m.title)} data-cursor>
+            <video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline preload="none" aria-label="${esc(m.title)}"></video>
+            <span class="strip-n label">${String(i + 1).padStart(2, "0")}</span>
+            <span class="strip-side">${esc(m.side || m.title)}</span>
+            <div class="strip-cap"><h3>${esc(m.title)}</h3>${tag(isFile(m.link) ? "Play Short" : "Watch on YouTube")}</div>
+          </a>`).join("")}
+        </div>
+        <div class="sec-more fx"><a class="link-up" href="${U.filter("ring")}">Spin them in 3D ${icon.up}</a><a class="link-up" href="${U.filter("short")}">All Shorts ${icon.up}</a></div>
       </section>
 
-      ${S.slack.items.length ? `<section class="section" id="words">
-        ${labelRow(S.slack.label)}
-        <div class="words">${S.slack.items.map(slackCard).join("")}</div>
+      ${S.brandReels && S.brandReels.brands.length ? `<section class="section" id="brands">
+        ${labelRow(S.brandReels.label)}
+        <div class="folio-head">
+          <h2 class="h-xl fx">${S.brandReels.title.map(esc).join("<br>")}</h2>
+          <p class="fx">${esc(S.brandReels.sub)}</p>
+        </div>
+        <div class="brand-rows">
+          ${S.brandReels.brands.map((b) => ({ ...b, reels: b.reels.filter((r) => !r.more) })).filter((b) => b.reels.length).map((b, i) => `
+          <div class="brand-row fx">
+            <div class="brand-meta">
+              <span class="label dim">${String(i + 1).padStart(2, "0")}</span>
+              <h3>${esc(b.name)}</h3>
+              <span class="label dim">${esc(b.note || "")} · ${b.reels.length} ${b.reels.every((r) => r.shape === "wide") ? (b.reels.length === 1 ? "film" : "films") : b.reels.length === 1 ? "video" : "videos"}</span>
+              <span class="deck-hint label">Click any reel to play it with sound</span>
+            </div>
+            <div class="brand-reels${b.reels.length > 6 && b.reels.every((r) => !r.shape) ? " many" : ""}">
+              ${b.reels.map((m) => `
+              <a class="breel${m.shape ? " " + m.shape : ""}"${opens(m.full || m.video, b.name + " — " + m.title)} data-cursor>
+                ${media({ ...m, alt: m.title })}
+                <div class="breel-cap"><span>${esc(m.title)}</span>${tag("Play")}</div>
+              </a>`).join("")}
+            </div>
+          </div>`).join("")}
+        </div>
       </section>` : ""}
 
-      ${cta()}${foot()}`;
+      <section class="section" id="logos">
+        ${labelRow(S.logos.label)}
+        <div class="folio-head">
+          <h2 class="h-xl fx">${S.logos.title.map(esc).join("<br>")}</h2>
+          <p class="fx">${esc(S.logos.sub)}</p>
+        </div>
+        <div class="logo-wall">
+          ${(() => { const n = { wide: 0, tall: 0 }; return S.logos.items.map((m) => {
+            const area = (m.shape === "tall" ? "t" : "w") + ++n[m.shape === "tall" ? "tall" : "wide"];
+            return `
+          <a class="tile fx ${m.shape === "tall" ? "tall" : "wide"}${m.banner ? " banner" : ""}" style="grid-area:${area}"${opens(m.full || m.video, m.title)} data-cursor>
+            ${media({ ...m, alt: m.title })}
+            <div class="tile-cap label"><span>${esc(m.title)}</span><span>${esc(m.note || "")}</span></div>
+            ${tag("Play")}
+          </a>`; }).join(""); })()}
+        </div>
+        <div class="sec-more fx"><a class="link-up" href="${U.filter("logo")}">All logo animation ${icon.up}</a></div>
+      </section>
+
+      <section class="section about" id="about">
+        ${labelRow(S.about.label)}
+        <div class="about-stack">
+          <div class="about-title"><h2 class="h-lg">${esc(S.about.title[0])}</h2><h2 class="h-xl">${esc(S.about.title[1])}</h2></div>
+          ${ph.length ? comp.trim() : ""}
+        </div>
+        <div class="about-text">
+          <h3 class="h-sm fx">${S.about.heading.map(esc).join("<br>")}</h3>
+          ${S.about.reel ? `<div class="about-reel fx" data-about-reel><video src="${esc(S.about.reel.src)}" poster="${esc(S.about.reel.poster)}" muted loop playsinline preload="none"></video><button class="about-sound label" type="button" data-sound>Sound on</button></div>` : ""}
+          ${S.about.paragraphs.map((p) => `<p class="body fx">${esc(p)}</p>`).join("")}
+          <div class="fx">${reach()}</div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        ${labelRow(S.experience.label)}
+        <div class="stats">${S.stats.items.map((s) => `<div class="stat fx"><b data-count="${s.value}" data-suffix="${esc(s.suffix)}">0${esc(s.suffix)}</b><div class="label dim">${esc(s.label)}</div></div>`).join("")}</div>
+        <div class="split"><h2 class="h-md fx">${esc(S.experience.title)}</h2><div class="rows">${rows(S.experience.items, "years")}</div></div>
+        <div class="split toolkit"><h2 class="h-md fx">${esc(S.tools.title)}</h2>
+          <div class="tools-grid">${S.tools.items.map((t, i) => `
+            <div class="tool fx" style="--i:${i}">
+              <span class="tool-ic" style="--tb:${esc(toolTile[t.icon] || "#1c1c1c")}">${toolIcons[t.icon] || `<b>${esc(t.name[0])}</b>`}</span>
+              <span class="tool-t"><b>${esc(t.name)}</b><small class="label dim">${esc(t.role)}</small></span>
+            </div>`).join("")}
+          </div>
+        </div>
+        ${S.built ? `<div class="split built"><h2 class="h-md fx">${esc(S.built.title)}</h2><div class="rows">${S.built.items.map((r) => `
+          <div class="row fx"><h3 class="h-sm">${esc(r.name)}</h3><div class="row-meta label"><span>${esc(r.role)}</span><span class="dim">${esc(r.tag)}</span></div><p class="body">${esc(r.text)}</p></div>`).join("")}</div></div>` : ""}
+      </section>
+
+      ${S.slack.items.length ? `<section class="section">
+        ${labelRow(S.slack.label)}
+        <h2 class="h-md fx" style="padding-top:40px">${esc(S.slack.title)}</h2>
+        <div class="wall">${wallTrack()}</div>
+      </section>` : ""}
+
+      ${cta()}${foot()}
+      <aside class="rail" aria-hidden="true"><div class="rail-bar"><i class="rail-fill"></i></div><div class="rail-tag label"><b data-rail-n>01</b><span data-rail-name></span></div></aside>
+      <i class="rail-line" aria-hidden="true"></i>`;
   };
 
   /* every 9:16 piece on the site, for the 3D ring */
@@ -332,7 +425,7 @@
           <h1 class="h-xl fx">All<br>work</h1>
           <div class="work-bar fx">
             <div class="chips" data-filter>${chip("all", "All", S.projects.length, true)}${(S.types || []).filter((t) => n(t.key)).map((t) => chip(t.key, t.label, n(t.key))).join("")}</div>
-            <div class="views" data-views>${[["grid", "Grid"], ["list", "List"]].map(([k, l], i) => `<button class="view ${i ? "" : "on"}" data-v="${k}">${l}</button>`).join("")}<i class="view-pill"></i></div>
+            <div class="views" data-views>${[["grid", "Grid"], ["list", "List"], ["ring", "3D Ring"]].map(([k, l], i) => `<button class="view ${i ? "" : "on"}" data-v="${k}">${l}</button>`).join("")}<i class="view-pill"></i></div>
           </div>
         </div>
         <div class="wviews" data-view="grid">
@@ -363,15 +456,6 @@
           </div>
         </div>
       </section>
-      <section class="section" id="brandwork">
-        <div class="folio-head"><h2 class="h-lg fx">Brand<br>campaigns</h2><p class="fx">${esc(S.brandReels.sub)}</p></div>
-        ${S.brandReels.brands.map((b) => `
-        <div class="bw fx"><div class="bw-meta"><h3>${esc(b.name)}</h3><span class="label dim">${esc(b.note)}</span></div>
-          <div class="trow six">${b.reels.map((r) => `
-            <a class="tcard"${opens(r.full, b.name + " — " + r.title)} data-cursor>${media({ ...r, alt: r.title })}<div class="tcard-cap"><b>${esc(r.title)}</b></div>${tag("Play")}</a>`).join("")}</div>
-        </div>`).join("")}
-        ${band()}
-      </section>
       <div class="wprev" aria-hidden="true"><div class="wprev-in"><img alt=""><video muted loop playsinline preload="none"></video></div></div>
       ${cta()}${foot()}`;
   };
@@ -381,31 +465,31 @@
     const i = Math.max(0, S.projects.findIndex((p) => p.slug === slug));
     const p = S.projects[i];
     document.title = `${p.title} — ${S.name.full}`;
-    const same = S.projects.filter((x) => x.type === p.type && x.slug !== p.slug);
-    const others = (same.length >= 2 ? same : S.projects.filter((x) => x.slug !== p.slug)).slice(0, 2);
+    const others = [1, 2].map((k) => S.projects[(i + k) % S.projects.length]);
     const shape = shapeOf(p);
-    const film = isFile(p.link)
-      ? `<div class="pfilm ${shape}"><video src="${esc(p.link)}" poster="${esc(p.card.poster || "")}" controls playsinline preload="metadata"></video></div>`
-      : `<a class="pfilm ${shape}"${opens(p.link, p.title)} data-cursor>${media({ ...p.card, alt: p.title })}${tag(watchLabel(p.link, p))}</a>`;
     return `
-      <section class="proj-hero2">
-        <a class="link-up back" href="${U.work}">&larr; All work</a>
-        <p class="label dim fx">${esc(p.category)} · ${esc(p.date)}</p>
+      <section class="proj-hero">
+        <p class="label dim fx">${esc(p.date)}</p>
         <h1 class="h-lg fx">${esc(p.title)}</h1>
         <p class="body fx">${esc(p.subtitle)}</p>
+        <div class="proj-actions fx">
+          ${p.link ? `<a class="pill solid"${opens(p.link, p.title)}>${watchLabel(p.link, p)}</a>` : ""}
+          <a class="link-up" href="${U.home}">&larr; Back to home</a>
+        </div>
       </section>
       <section class="section">
-        <div class="fx">${film}</div>
-        ${p.extra ? `<div class="pextra fx">${p.extra.map((e) => `<a class="pill"${opens(e.link, e.label)}>${esc(e.label)}</a>`).join("")}</div>` : ""}
-        <div class="meta meta4">
-          ${[["My role", p.role], ["Client", p.client], ["Format", p.format], ["Year", p.year]].filter(([, v]) => v).map(([k, v]) => `<div class="fx"><div class="label dim">${k}</div><div class="h-sm">${esc(v)}</div></div>`).join("")}
+        <div class="meta">
+          ${[["Year", p.year], ["Client", p.client], ["Category", p.category], ["Format", p.format]].map(([k, v]) => `<div class="fx"><div class="label dim">${k}</div><div class="h-sm">${esc(v)}</div></div>`).join("")}
         </div>
-        ${p.result ? `<div class="presult fx"><span class="label dim">Result</span><p>${esc(p.result)}</p></div>` : ""}
-        ${p.why ? `<div class="presult fx"><span class="label dim">The idea</span><p>${esc(p.why)}</p></div>` : ""}
-        <div class="psecs">${p.sections.map((x) => `
-          <div class="proj-sec fx"><h2 class="h-sm">${esc(x.h)}</h2><p class="body">${esc(x.p)}</p></div>`).join("")}</div>
-        ${band()}
-        <div class="more"><div class="track">${Array(8).fill("<span>More work</span>").join("")}</div></div>
+        ${p.sections.map((s, k) => `
+          <div class="proj-sec fx">
+            <h2 class="h-sm">${esc(s.h)}</h2>
+            ${k === 0 ? (p.link
+              ? `<a class="proj-media ${shape}"${opens(p.link, p.title)} data-cursor>${media({ ...p.card, alt: p.title })}${tag(watchLabel(p.link, p))}</a>`
+              : `<div class="proj-media ${shape}">${media({ ...p.card, alt: p.title })}</div>`) : ""}
+            <p class="body">${esc(s.p)}</p>
+          </div>`).join("")}
+        <div class="more"><div class="track">${Array(8).fill("<span>More works</span>").join("")}</div></div>
         <div class="cards">${others.map((o, k) => card(o, k, 2)).join("")}</div>
       </section>
       ${cta()}${foot()}`;
@@ -415,29 +499,25 @@
       <section class="page">
         <div class="contact-grid">
           <div>
-            <h1 class="h-lg fx">${esc(S.contact.title)}</h1>
+            <h1 class="h-md fx">${esc(S.contact.title)}</h1>
             <p class="body fx">${esc(S.contact.sub)}</p>
-            <div class="cways fx">
-              <a class="cway main" href="mailto:${esc(S.links.email)}?subject=${encodeURIComponent("A film for our launch")}">${icon.mail}<span><b>Email me</b><small>${esc(S.links.email)}</small></span></a>
-              <button class="cway" type="button" data-copy="${esc(S.links.email)}"><span><b>Copy email</b><small>Paste it anywhere</small></span></button>
-              ${S.links.linkedin ? `<a class="cway" href="${esc(S.links.linkedin)}" target="_blank" rel="noopener"><span><b>LinkedIn</b><small>Message me there</small></span></a>` : ""}
-              ${S.links.whatsapp ? `<a class="cway" href="${esc(S.links.whatsapp)}" target="_blank" rel="noopener"><span><b>WhatsApp</b><small>Quickest on phone</small></span></a>` : ""}
-              <a class="cway" href="${esc(S.links.instagram)}" target="_blank" rel="noopener"><span><b>Instagram</b><small>@yaseen2sheikh</small></span></a>
-              <a class="cway" href="${esc(S.links.resume)}" target="_blank" rel="noopener">${icon.doc}<span><b>Resume</b><small>Opens in a new tab</small></span></a>
-            </div>
             <form class="form fx" data-form>
               <h2 class="h-sm">${esc(S.contact.formTitle)}</h2>
               <input name="name" placeholder="Name*" required autocomplete="name">
               <input name="email" type="email" placeholder="Email*" required autocomplete="email">
-              <textarea name="message" placeholder="What are you launching, and when?*" required></textarea>
-              <button class="pill solid" type="submit">Open in my mail app</button>
+              <textarea name="message" placeholder="Message*" required></textarea>
+              <button class="pill solid" type="submit">Submit now</button>
+              <button class="link-up" type="button" data-copy="${esc(S.links.email)}"><span>Or copy my email</span> ${icon.up}</button>
               <p class="label dim" data-form-note hidden>Your mail app should open with the message. If it does not, write to ${esc(S.links.email)}</p>
             </form>
           </div>
           <div class="side">
-            <div class="fx"><div class="label dim">Based in</div><p>${esc(S.location.city)}, ${esc(S.location.country)}</p></div>
-            <div class="fx"><div class="label dim">Role</div><p>${esc(S.role)}</p></div>
-            <div class="fx"><div class="label dim">Best for</div><p>Launch films, product films, motion systems</p></div>
+            <div class="fx"><div class="label dim">Follow me</div>
+              ${S.links.instagram ? `<a href="${esc(S.links.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ""}
+              ${S.links.whatsapp ? `<a href="${esc(S.links.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+              ${S.links.linkedin ? `<a href="${esc(S.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div>
+            <div class="fx"><div class="label dim">Current location</div><p>${esc(S.location.city)}<br>${esc(S.location.country)}</p></div>
+            <div class="fx"><div class="label dim">Email me</div><a href="mailto:${esc(S.links.email)}">${esc(S.links.email)}</a></div>
           </div>
         </div>
       </section>
@@ -455,7 +535,7 @@
   obs.forEach((o) => o.disconnect()); obs = [];
   document.documentElement.style.overflow = "";
   if (page !== "project") document.title = S.title;
-  app.innerHTML = `<span id="top"></span>${nav(false)}${(pages[page] || home)()}${menu()}${lightbox()}${dock()}<div class="cursor"></div>`;
+  app.innerHTML = `<span id="top"></span>${nav(false)}${(pages[page] || home)()}${menu()}${lightbox()}<div class="cursor"></div>`;
 
   /* ---------- behaviour ---------- */
   // clock + date
@@ -756,7 +836,6 @@
     addEventListener("resize", movePill, sig);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
     const start = SPA ? arg : location.hash.slice(1);
-    if (start === "brandwork") setTimeout(() => { const el = document.getElementById("brandwork"); if (el) el.scrollIntoView(); }, 150);
     let saved = "";
     try { saved = localStorage.getItem("pf-view") || ""; } catch (_) {}
     if (chips.some((c) => c.dataset.f === start)) apply(start);
@@ -1065,7 +1144,7 @@
     });
   }
 
-  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(() => { const t = b.querySelector("b") || b.firstElementChild; t.textContent = "Copied"; }); }));
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(() => { b.firstElementChild.textContent = "Copied: " + b.dataset.copy; }); }));
   // "Back to top" and in-page anchors
   $$('a[href="#top"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }));
   const target = SPA ? anchor : filter ? "" : location.hash.slice(1);

@@ -288,6 +288,16 @@
         ${S.heroPhoto ? `<div class="hero-media hero-photo" data-parallax><img src="${esc(S.heroPhoto)}" alt="${esc(S.name.full)}" loading="eager"></div>` : ""}
       </section>
 
+      ${S.montage ? `<section class="section montage" id="montage">
+        ${labelRow(S.montage.label)}
+        <div class="mtg-stage" data-mtg>
+          <a class="mtg" href="${esc(S.montage.full)}" data-play="${esc(S.montage.full)}" data-title="${esc(S.montage.title)}" data-cursor>
+            <video src="${esc(S.montage.video)}" poster="${esc(S.montage.poster)}" muted loop playsinline preload="none" aria-label="${esc(S.montage.title)}"></video>
+            <span class="mtg-cta"><i>${icon.play}</i><span>${esc(S.montage.play)}</span><small>${esc(S.montage.note)}</small></span>
+          </a>
+        </div>
+      </section>` : ""}
+
       <section class="section clients">
         ${labelRow(S.intro.label)}
         <div class="ticker"><div class="track">${[...brandList, ...brandList].map(brandCard).join("")}</div></div>
@@ -581,6 +591,7 @@
   const reel = $("[data-reel]");
   const reelWords = reel ? split($("[data-reel-words]", reel)) : [];
   const parallax = $$("[data-parallax]");
+  const mtg = $("[data-mtg]");
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const light = (words, p) => words.forEach((w, i) => w.classList.toggle("on", i < Math.round(p * words.length)));
 
@@ -593,6 +604,11 @@
     if (reel) {
       const r = reel.getBoundingClientRect();
       light(reelWords, clamp((vh * 0.75 - r.top) / (vh * 0.9)));
+    }
+    if (mtg) {
+      const r = mtg.getBoundingClientRect();
+      const k = clamp((vh - r.top) / Math.min(vh, r.height * 0.9)), e = 1 - Math.pow(1 - k, 3);
+      mtg.style.setProperty("--k", e.toFixed(4));
     }
     parallax.forEach((box) => {
       const r = box.getBoundingClientRect();

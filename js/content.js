@@ -44,7 +44,9 @@ window.SITE = {
     "and the tooling that makes both faster.",
   ],
   tagline: "Motion that feels intentional, not decorative. Crafted with obsession.",
-  showreel: { src: F + "w-showreel.mp4", label: "Play showreel", note: "0:52" },
+  showreel: { src: F + "w-montage.mp4", label: "Play showreel", note: "0:29" },
+  /* ---------- HOME: showreel fold ---------- */
+  montage: { label: ["00", "Showreel", "2026"], video: A + "montage.mp4", poster: A + "montage.jpg", full: F + "w-montage.mp4", title: "Yaseen Sheikh: Showreel 2026", play: "Play with sound", note: "0:29" },
 
   /* ---------- HOME: clients strip ---------- */
   intro: { label: ["01", "Clients", "Brands + products"] },

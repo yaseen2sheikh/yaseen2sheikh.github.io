@@ -1365,3 +1365,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* the process strip is off: the films speak for themselves */
 .ai-how { display: none; }
 .launch .sec-more { padding-top: 40px; }
+
+/* ---------- showreel fold: the film opens up to the full width as it arrives ---------- */
+.montage .label-row { margin-top: 90px; }
+.mtg-stage { --k: 1; margin: 10px calc(var(--pad) * -1) 0; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.mtg { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; transform: scale(calc(.62 + .38 * var(--k))); border-radius: calc(28px * (1 - var(--k))); will-change: transform; }
+.mtg > video { object-fit: cover; }
+.mtg-cta { position: absolute; left: var(--pad); bottom: var(--pad); display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 99px; background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font-size: 14px; line-height: 18px; }
+.mtg-cta i { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; }
+.mtg-cta i svg { width: 12px; height: 12px; }
+.mtg-cta small { font-size: 13px; color: #b8b8b8; }
+.mtg:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+@media (max-width: 809px) { .montage .label-row { margin-top: 60px; } .mtg-cta { left: 14px; bottom: 14px; padding: 5px 14px 5px 5px; font-size: 13px; } .mtg-cta i { width: 28px; height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .mtg { transform: none; border-radius: 0; } }

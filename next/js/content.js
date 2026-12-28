@@ -44,7 +44,9 @@ window.SITE = {
     "and the tooling that makes both faster.",
   ],
   tagline: "Motion that feels intentional, not decorative. Crafted with obsession.",
-  heroMode: "reel",   /* "grid" = the grid hero, "reel" = the showreel fills the first screen */
+  heroMode: "portrait",   /* "portrait" = he stands in front of his work (matches the intro), "reel" = the showreel fills the first screen, "grid" = the grid hero */
+  me: { line: "I run motion at TestMu AI: the films, the team, and the tooling that makes both faster.", hi: "Hi, I'm Yaseen", title: ["Motion Designer", "& Director"], cut: "assets/img/me-cut.webp",          // CONFIRM title
+        cards: ["testmu-conference-2026", "connect-machine", "primerole", "cham-beauty", "agent-assurance-film", "embody-motion-film", "kane-ai", "agent-testing-launch", "hyperexecute-wells-fargo", "venus-launch", "kane-cli-test-inbox", "testmu-ai-rebrand-teaser", "kane-exploration-launch", "testmu-conference-2025"] },
   showreel: { src: F + "w-montage.mp4?v=3", label: "Play showreel", note: "0:29" },
   /* ---------- HOME: showreel fold ---------- */
   montage: { label: ["00", "Showreel", "2026"], video: A + "montage.mp4?v=3", poster: A + "montage.jpg", full: F + "w-montage.mp4?v=3", title: "Yaseen Sheikh: Showreel 2026", play: "Play with sound", note: "0:29" },

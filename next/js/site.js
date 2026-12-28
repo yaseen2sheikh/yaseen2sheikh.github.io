@@ -217,7 +217,8 @@
         <div class="sec-more fx"><a class="link-up" href="${L.filter ? U.filter(L.filter) : U.work}">${esc(L.more || "All work")} ${icon.up}</a></div>
       </section>`; };
     const layout = ["full-tablet", "full-tablet", "", "", "full-tablet", "full-tablet"];
-    const reel = (new URLSearchParams(location.search).get("hero") || S.heroMode) === "reel" && S.montage;
+    const heroMode = new URLSearchParams(location.search).get("hero") || S.heroMode, reel = heroMode === "reel" && S.montage, me = heroMode === "portrait" && S.me;
+    const meCards = me ? me.cards.map(bySlug).filter((p) => p && p.card) : [];
     const year = new Date().getFullYear();
     /* reference layout: thread and milestone cards fill a whole column, short messages stack two per column */
     const wallCols = [];
@@ -265,7 +266,19 @@
     const brandCard = (b) => `<div class="brand${b.logo ? " has-logo" : ""}${b.wide ? " wide" : ""}" style="--bc:${esc(b.color || "#222")}">${b.logo ? `<span class="lg"><img class="lg-w" src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" draggable="false"></span>` : `<b>${esc(b.name)}</b>`}<span class="label">${esc(b.name)}</span></div>`;
     const brandList = S.brands.map((b) => (typeof b === "string" ? { name: b } : b));
     return `
-${reel ? `
+${me ? `
+      <section class="hero hero-me">
+        <div class="me-ring" data-ring2>${meCards.map((p) => `<a class="me-card" href="${U.proj(p.slug)}" aria-label="${esc(p.title)}" data-cursor><img src="${esc(p.card.poster)}" alt="" loading="eager" draggable="false"></a>`).join("")}</div>
+        <img class="me-cut" src="${esc(me.cut)}" alt="${esc(S.name.full)}">
+        <div class="me-copy">
+          <span class="label me-hi">${esc(me.hi)}</span>
+          <h1>${me.title.map((l) => `<span>${l.split(" ").map((w) => `<i>${esc(w)}</i>`).join(" ")}</span>`).join("")}</h1>
+          <div class="me-row">
+            ${S.showreel ? `<a class="me-cta" href="${esc(S.showreel.src)}" data-play="${esc(S.showreel.src)}" data-title="${esc(S.name.full)} — Showreel" data-cursor><i>${icon.play}</i><span>${esc(S.showreel.label)}</span><small>${esc(S.showreel.note || "")}</small></a>` : ""}
+            <p>${esc(me.line || S.heroLines.join(" "))}</p>
+          </div>
+        </div>
+      </section>` : reel ? `
       <section class="hero hero-film">
         <a class="hf" href="${esc(S.montage.full)}" data-play="${esc(S.montage.full)}" data-title="${esc(S.montage.title)}" data-cursor>
           <video src="${esc(S.montage.video)}" poster="${esc(S.montage.poster)}" muted loop playsinline autoplay preload="auto" aria-label="${esc(S.montage.title)}"></video>

@@ -17,8 +17,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,300..700&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27/%3E%3Cg fill=%27%23fff%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273%27/%3E%3Ccircle cx=%2721%27 cy=%2711%27 r=%273%27/%3E%3Ccircle cx=%2711%27 cy=%2721%27 r=%273%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%273%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css?v=1d4ce3f2">
+<style>
+/* intro: he walks in, a camera flash, then the showreel. Plays once per visit; any click, key or scroll skips it. */
+#intro{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;cursor:pointer}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+#intro.go video{opacity:1}
+#intro .in-name{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:500 12px/1 Archivo,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#bdbdbd;transition:opacity .5s}
+#intro.go .in-name{opacity:0;transition-delay:.9s}
+#intro .in-skip{position:absolute;right:22px;bottom:20px;font:500 11px/1 Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+#intro-flash{position:fixed;inset:0;z-index:10000;background:#fff;opacity:0;pointer-events:none}
+#intro-flash.on{animation:inflash .5s cubic-bezier(.214,0,0,1) forwards}
+@keyframes inflash{0%{opacity:0}9%{opacity:1}24%{opacity:.82}100%{opacity:0}}
+html.intro-lock,html.intro-lock body{overflow:hidden}
+</style>
+<script>
+(function(){var skip=false;try{skip=sessionStorage.getItem("intro")==="1"}catch(e){}
+if(skip||matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]nointro\b/.test(location.search))return;
+document.documentElement.classList.add("intro-lock","has-intro")})();
+</script>
 </head>
 <body data-page="home">
+<div id="intro" hidden aria-hidden="true">
+  <video src="assets/media/intro.mp4" muted playsinline preload="auto"></video>
+  <span class="in-name">Yaseen Sheikh</span>
+  <span class="in-skip">Skip</span>
+</div>
+<div id="intro-flash" aria-hidden="true"></div>
+<script>
+(function(){
+  var root=document.documentElement,box=document.getElementById("intro"),fl=document.getElementById("intro-flash");
+  if(!root.classList.contains("has-intro")){box.remove();fl.remove();return}
+  var v=box.querySelector("video"),done=false,END=4.05;
+  box.hidden=false;
+  function reel(){var h=document.querySelector(".hf video");if(h){try{h.currentTime=0}catch(e){}var p=h.play();if(p&&p.catch)p.catch(function(){})}}
+  function finish(flash){if(done)return;done=true;try{sessionStorage.setItem("intro","1")}catch(e){}
+    removeEventListener("keydown",onKey);removeEventListener("wheel",onSkip);removeEventListener("touchmove",onSkip);
+    if(flash)fl.classList.add("on");
+    setTimeout(function(){v.pause();box.remove();root.classList.remove("intro-lock","has-intro");reel();scrollTo(0,0)},flash?60:0);
+    setTimeout(function(){fl.remove()},700)}
+  function onSkip(){finish(false)} function onKey(e){if(e.key!=="Tab")finish(false)}
+  box.addEventListener("click",onSkip);addEventListener("keydown",onKey);addEventListener("wheel",onSkip,{passive:true});addEventListener("touchmove",onSkip,{passive:true});
+  v.addEventListener("timeupdate",function(){if(v.currentTime>=END)finish(true)});
+  v.addEventListener("ended",function(){finish(true)});v.addEventListener("error",function(){finish(false)});
+  var started=false;v.addEventListener("playing",function(){started=true;box.classList.add("go")});
+  var p=v.play();if(p&&p.catch)p.catch(function(){finish(false)});
+  setTimeout(function(){if(!started)finish(false)},3500);   /* slow connection: do not make people wait */
+  setTimeout(function(){finish(true)},9000);
+})();
+</script>
 <div id="app"></div>
 <noscript>
   <div style="padding:40px;font-family:sans-serif;color:#fff;background:#000">

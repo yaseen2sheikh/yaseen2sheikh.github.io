@@ -1419,18 +1419,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 809px) { .gm { height: 440px; margin-top: 26px; } .gm-over p { font-size: 13px; } }
 
 /* ---------- portrait header: he stands in front of his work (continues from the intro) ---------- */
-.hero.hero-me { height: 100vh; height: 100svh; min-height: 560px; max-height: none; padding: 0; background: #08080a; overflow: hidden; }
-.me-cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateY(4.5%); pointer-events: none; z-index: 2; }
-.me-ring { position: absolute; left: 0; right: 0; top: 34.5%; height: 0; z-index: 1; }
+.hero.hero-me { height: 100vh; height: 100svh; min-height: 560px; max-height: none; padding: 0; background: #000; overflow: hidden; }
+.me-cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(.9); transform-origin: 50% 100%; pointer-events: none; z-index: 2; }
+.me-ring { position: absolute; left: 0; right: 0; top: 40%; height: 0; z-index: 1; }
 .me-card { position: absolute; left: 50%; top: 0; width: 12.4vw; aspect-ratio: 1 / .86; margin: -5.33vw 0 0 -6.2vw; border-radius: 5px; overflow: hidden; background: #141416; will-change: transform; opacity: 0; transition: opacity .2s linear; }
 .me-ring.on .me-card { opacity: 1; }
 .me-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.me-copy { position: absolute; left: 32%; top: 55%; z-index: 3; width: min(40%, 640px); }
+.me-copy { position: absolute; left: var(--pad); bottom: 7%; z-index: 3; width: min(34%, 560px); }
 .me-hi { display: block; color: #9b9b9b; letter-spacing: 3px; margin-bottom: 16px; }
 .me-copy h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.9vw, 66px); line-height: 1.04; letter-spacing: -.01em; text-transform: none; }
 .me-copy h1 span { display: block; white-space: nowrap; }
 .me-copy h1 i { font-style: normal; display: inline-block; }
-.me-row { display: flex; align-items: flex-start; gap: 34px; margin-top: 22px; }
+.me-row { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 22px; }
 .me-cta { flex: none; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px 0 7px; border-radius: 60px; background: #fff; color: #000; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; transition: transform .5s var(--ease), background .3s; }
 .me-cta i { width: 32px; height: 32px; border-radius: 50%; background: #000; color: var(--lime); display: grid; place-items: center; }
 .me-cta i svg { width: 13px; height: 13px; }
@@ -1449,6 +1449,8 @@ html.hero-in .me-copy h1 span:nth-child(2) i:nth-child(2) { transition-delay: .8
 html.hero-in .me-row { transition-delay: .98s; }
 @media (max-width: 809px) {
   .me-ring { top: 30%; }
+  .me-cut { object-fit: cover; }
+  .hero.hero-me::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%; background: linear-gradient(transparent, rgba(0,0,0,.9) 55%, #000); z-index: 2; pointer-events: none; }
   .me-card { width: 26vw; margin: -10.4vw 0 0 -13vw; }
   .me-copy { left: 20px; right: 20px; top: auto; bottom: 7%; width: auto; }
   .me-copy h1 { font-size: clamp(28px, 8.6vw, 40px); }

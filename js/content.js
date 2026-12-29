@@ -7,12 +7,12 @@ const YT = (id) => "https://www.youtube.com/watch?v=" + id;
 const A = "assets/media/";
 /* full videos: local folder on this PC, the media repository once published */
 const F = typeof location !== "undefined" && /github\.io$/.test(location.hostname) ? "https://yaseen2sheikh.github.io/portfolio-media/full/" : "assets/full/";
-const clip = (name) => ({ video: A + name + ".mp4", poster: A + name + ".jpg" });
+const clip = (name) => ({ video: A + name + ".mp4?v=hd", poster: A + name + ".jpg?v=hd" });
 
 window.SITE = {
   name: { full: "Yaseen Sheikh", big: "YASEEN" },
   handle: "YASEEN2SHEIKH",
-  title: "Yaseen Sheikh — Manager of Motion Design",
+  title: "Yaseen Sheikh — Motion Designer & Director",
 
   location: { city: "Delhi", country: "India", tz: "Asia/Kolkata" },
   availability: ["Available all around", "Worldwide"],
@@ -37,16 +37,19 @@ window.SITE = {
   ],
 
   /* ---------- HOME: hero ---------- */
-  heroPhoto: "assets/img/me-banner.jpg",
+  heroPhoto: "",   /* 1: desk photo removed */
   heroLines: [
     "I run motion at TestMu AI",
     "the films, the team,",
     "and the tooling that makes both faster.",
   ],
   tagline: "Motion that feels intentional, not decorative. Crafted with obsession.",
-  showreel: { src: F + "w-montage.mp4?v=3", label: "Play showreel", note: "0:29" },
+  heroMode: "portrait",   /* "portrait" = he stands in front of his work (matches the intro), "reel" = the showreel fills the first screen, "grid" = the grid hero */
+  me: { line: "I run motion at TestMu AI: the films, the team, and the tooling that makes both faster.", hi: "Hi, I'm Yaseen", title: ["Motion Designer", "& Director"], cut: "assets/img/me-cut.webp?v=2",          // CONFIRM title
+        cards: ["testmu-conference-2026", "connect-machine", "primerole", "cham-beauty", "agent-assurance-film", "embody-motion-film", "kane-ai", "agent-testing-launch", "hyperexecute-wells-fargo", "venus-launch", "kane-cli-test-inbox", "testmu-ai-rebrand-teaser", "kane-exploration-launch", "testmu-conference-2025"] },
+  showreel: { src: F + "w-montage.mp4?v=4", label: "Play showreel", note: "0:29" },
   /* ---------- HOME: showreel fold ---------- */
-  montage: { label: ["00", "Showreel", "2026"], video: A + "montage.mp4?v=3", poster: A + "montage.jpg", full: F + "w-montage.mp4?v=3", title: "Yaseen Sheikh: Showreel 2026", play: "Play with sound", note: "0:29" },
+  montage: { label: ["00", "Showreel", "2026"], video: A + "montage.mp4?v=4", poster: A + "montage.jpg?v=4", full: F + "w-montage.mp4?v=4", title: "Yaseen Sheikh: Showreel 2026", play: "Sound on", note: "0:29" },
 
   /* ---------- HOME: clients strip ---------- */
   intro: { label: ["01", "Clients", "Brands + products"] },
@@ -66,42 +69,45 @@ window.SITE = {
     { name: "Wavin", color: "#005ea8" },
   ],
 
-  /* ---------- HOME: AI-built launch films (the new fold) ---------- */
-  launch: {
-    label: ["02", "Launch month", "Nov – Dec 2026"],
-    title: ["Eight launches,", "one month"],
-    sub: "Eight product launch films in thirty days, on top of the regular Shorts and long-form queue. I set the idea and the look for each one, directed the edit and signed off every frame.",
-    stats: [
-      { value: "8", label: "Launch films directed" },
-      { value: "30", label: "Days, start to finish" },
-      { value: "3.75", label: "Days per film, on average" },
-      { value: "4K", label: "Masters, every film" },
-    ],
-    /* slugs from the projects list, in the order they shipped */
-    films: ["agent-testing-launch", "kane-exploration-launch", "embody-agent-cloud-launch", "venus-launch", "venus-eval-launch", "kane-cli-test-inbox", "kane-cli-script-sql-executor", "revocation-testing-launch"],
-    stepsTitle: "How a film gets made",
-    steps: [
-      { h: "Brief + script", p: "The launch brief becomes a timed script." },
-      { h: "Reference study", p: "References are measured frame by frame: cuts, curves, type, sound." },
-      { h: "Storyboard", p: "Two or three directions as rendered stills. I pick one." },
-      { h: "Build in code", p: "Every scene is built and animated in Remotion, on the real footage." },
-      { h: "Sound", p: "Voice clean-up, music edit and a sound cue on every move." },
-      { h: "4K master", p: "Self-audit against the script, then the render." },
-    ],
-    note: "People and product on screen are real. The edit, motion graphics, sound and render come from the pipeline, with me directing every round.",
+  /* ---------- HOME: the 20-second game before the contact section (delete this line to remove it) ---------- */
+  game: { label: ["11", "Take a break", "20 seconds"], title: "Build the film", sub: "Catch every piece in 20 seconds. Move with your mouse, your finger or the arrow keys." },
+
+  /* ---------- glass.html: the orange glass header ---------- */
+  glass: { video: A + "glass.mp4", poster: A + "glass.jpg", title: ["Motion", "designer"], sub: "Motion that feels intentional, not decorative.", stat: ["7", "Years", "in", "motion"],          // CONFIRM 7+
+           tile: "testmu-conference-2026", card: ["Showreel", "2026"], tag: "MOTION DESIGN" },
+
+  /* ---------- HOME: best work first ---------- */
+  portfolio: {
+    label: ["02", "Selected work", "2024 – 2026"],
+    title: ["Selected", "work"],
+    sub: "The films I would show first. Conference anthems, product launches and brand campaigns, each built around one idea.",
+    home: ["testmu-conference-2026", "connect-machine", "primerole", "cham-beauty", "agent-assurance-film", "embody-motion-film"],
   },
 
-  /* ---------- HOME: selected work ---------- */
-  portfolio: {
-    label: ["03", "Selected work", "2024 – 2026"],
-    title: ["Latest", "portfolio"],
-    sub: "Launch films, product films and brand campaigns. SaaS, where the thing you sell is invisible and you have to invent a way to show it.",
-    home: ["testmu-conference-2026", "connect-machine", "kane-ai", "primerole", "cham-beauty"],
+  /* ---------- HOME: more motion graphics ---------- */
+  launch: {
+    id: "launch",
+    label: ["03", "Motion graphics", "Launches + product films"],
+    title: ["Launch", "films"],
+    sub: "Launches and product films where the product carries the story. No presenter: design, motion and sound do the talking.",
+    films: ["kane-ai", "agent-testing-launch", "kane-cli-test-inbox", "kane-cli-script-sql-executor", "hyperexecute-wells-fargo", "testmu-ai-rebrand-teaser", "testmu-conference-2025", "github-copilot"],
+    more: "All films",
+  },
+
+  /* ---------- HOME: AI product launches ---------- */
+  launch2: {
+    id: "ai",
+    label: ["04", "AI product launches", "Nov – Dec 2026"],
+    title: ["AI product", "launches"],
+    sub: "Launch films for TestMu AI's agent products, with the people who built them on camera. I set the idea and the look for each one, directed the edit and signed off every frame.",
+    films: ["agent-security-launch", "embody-runners-launch", "kane-exploration-launch", "embody-agent-cloud-launch", "venus-launch", "venus-eval-launch", "revocation-testing-launch"],
+    more: "All launch films", filter: "launch",
+    fact: [["10", "launches"], ["25", "days"]],          // his numbers (29 Dec)
   },
 
   /* ---------- HOME: Shorts strip ---------- */
   shorts: {
-    label: ["04", "Shorts", "9:16"],
+    label: ["05", "Shorts", "9:16"],
     title: ["Shorts,", "on repeat"],
     sub: "One idea, one look, under ninety seconds. Pick a strip to open it, then click to play the Short.",
     items: [
@@ -119,8 +125,8 @@ window.SITE = {
      shape: "wide" (16:9) or "square" (1:1); default is a 9:16 reel.
      more: true = left off the home page (still in the 3D ring on the Work page). */
   brandReels: {
-    label: ["05", "Brand reels", "Campaigns"],
-    title: ["Brand", "reels"],
+    label: ["06", "Brand campaigns", "Fashion · Beauty · Hospitality"],
+    title: ["Brand", "campaigns"],
     sub: "Campaign motion for fashion, beauty, hospitality and jewellery brands. Each one plays muted here; click to watch it with sound.",
     brands: [
       {
@@ -180,7 +186,7 @@ window.SITE = {
 
   /* ---------- HOME: logo animation wall ---------- */
   logos: {
-    label: ["06", "Logo animation", "Idents"],
+    label: ["07", "Logo animation", "Idents"],
     title: ["Logo", "animation"],
     sub: "The TestMu AI rebrand teaser and client logo reveals. Click one to play it full size.",
     items: [
@@ -194,7 +200,7 @@ window.SITE = {
 
   /* ---------- HOME: about ---------- */
   about: {
-    label: ["07", "Who am I", "Since 2019"],
+    label: ["08", "Who am I", "Since 2019"],
     title: ["More about", "Yaseen"],
     reel: { src: F + "about-reel.mp4", poster: A + "about-reel.jpg" },
     photos: [
@@ -213,7 +219,7 @@ window.SITE = {
   /* ---------- HOME: stats ---------- */
   stats: {
     items: [
-      { value: 8, suffix: "", label: "Launch films in 30 days" },
+      { value: 10, suffix: "", label: "Launches in 25 days" },
       { value: 7, suffix: "+", label: "Years in motion" },          // CONFIRM  CV says 7, Framer said 6+
       { value: 28, suffix: "+", label: "Brands" },
       { value: 150, suffix: "+", label: "Presets in my AE plugin" },
@@ -222,7 +228,7 @@ window.SITE = {
 
   /* ---------- HOME: experience ---------- */
   experience: {
-    label: ["08", "Experience", "2019 – Present"],
+    label: ["09", "Experience", "2019 – Present"],
     title: "Experience",
     items: [                                                          // CONFIRM  dates follow your CV
       {
@@ -281,7 +287,7 @@ window.SITE = {
 
   /* ---------- HOME: Slack wall (real messages, quoted as written) ---------- */
   slack: {
-    label: ["09", "Kind words", "Slack"],
+    label: ["10", "Kind words", "Slack"],
     title: "Straight from Slack",
     me: "Yaseen Sheikh",
     photos: {
@@ -407,6 +413,30 @@ window.SITE = {
       ],
     },
     {
+      slug: "agent-security-launch", type: "launch", n: "10",
+      title: "Agent Security", category: "Launch film", date: "December 2026",
+      subtitle: "One unsafe file, explained in a minute",
+      year: "2026", client: "TestMu AI", format: "16:9 · 1:07",
+      link: F + "l-agent-security.mp4", card: clip("l-agent-security"),
+      sections: [
+        { h: "Brief", p: "Launch Agent Security in about a minute: one unsafe file can hijack an AI agent, and this is how you find it before you ship." },
+        { h: "Design", p: "Warm orange light around the presenter, with every headline set in the open space above his head so nothing covers his face. The scan, the exact line and the release gate are drawn as clean white cards." },
+        { h: "The detail", p: "Each word arrives in the accent colour and settles to ink, timed to the voice, so the eye always knows which word is being said." },
+      ],
+    },
+    {
+      slug: "embody-runners-launch", type: "launch", n: "09",
+      title: "Embody Runners", category: "Launch film", date: "December 2026",
+      subtitle: "A launch film that lets the numbers do the talking",
+      year: "2026", client: "TestMu AI", format: "16:9 · 1:18 · 4K",
+      link: F + "l-embody-runners.mp4", card: clip("l-embody-runners"),
+      sections: [
+        { h: "Brief", p: "Launch Embody Runners for GitHub Actions in 78 seconds, with the team on camera and the claims shown as numbers." },
+        { h: "Design", p: "A cool blue take on the Embody look. Speed and price are drawn as charts that build with the voice, and the fix, build, test loop sits on one strip so the waiting is visible at a glance." },
+        { h: "The finish", p: "Clean type and soft light only behind the presenter, one camera language from the first frame to the end card, and a 4K master." },
+      ],
+    },
+    {
       slug: "revocation-testing-launch", type: "launch", n: "08",
       title: "Revocation Testing", category: "Launch film", date: "December 2026",
       subtitle: "A talking-head launch with the diagram drawn on the frame",
@@ -516,6 +546,30 @@ window.SITE = {
         { h: "A luxury first impression", p: "The opening establishes Cham Beauty as a premium skincare brand in the first few seconds, with cinematic portraiture and elegant transitions." },
         { h: "Product worlds", p: "Each formulation sits in its own bespoke environment, with photoreal product renders made using generative tools in place of a conventional 3D workflow." },
         { h: "Ingredients through motion", p: "Key ingredients and skincare benefits are translated into macro visuals and fluid motion graphics, so the formulations feel tangible." },
+      ],
+    },
+    {
+      slug: "agent-assurance-film", type: "film",
+      title: "Agent Assurance", category: "Product film | AI", date: "October 2026",
+      subtitle: "A three-minute product film that explains a new category from zero",
+      year: "2026", client: "TestMu AI", format: "16:9 · 3:17",
+      link: F + "l-aa-film.mp4", card: clip("l-aa-film"),
+      sections: [
+        { h: "Brief", p: "Explain Agent Assurance to people who have never heard of the category: a product that checks whether an AI agent really did what it says it did." },                    // CONFIRM
+        { h: "Story", p: "It opens on an agent that reports \"Complete\" while nothing actually changed, then follows the product as it reads the code, writes the scenarios, runs them and shows what it could not prove." },
+        { h: "Design", p: "Plain dark product windows on quiet grounds, so the proof on screen is the loudest thing in the frame. One orange rook is the only recurring character." },
+      ],
+    },
+    {
+      slug: "embody-motion-film", type: "film",
+      title: "Embody Agent Cloud, in motion", category: "Launch film | Motion graphics", date: "December 2026",
+      subtitle: "The same launch, told in fifty seconds with no presenter",
+      year: "2026", client: "TestMu AI", format: "16:9 · 0:50",
+      link: F + "l-embody-mg.mp4", card: clip("l-embody-mg"),
+      sections: [
+        { h: "Brief", p: "A motion graphics cut of the Embody Agent Cloud launch, for the places where a presenter film does not fit." },                    // CONFIRM
+        { h: "Design", p: "Warm coral gradients against white, one line of type at a time, and small corner markers that frame whatever matters in the shot." },
+        { h: "The line", p: "\"Your agent...\" stays on screen while the ending keeps changing: starts with a single call, uses it like a person, pays by the minute." },
       ],
     },
     {

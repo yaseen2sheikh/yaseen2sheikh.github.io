@@ -3,21 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yaseen Sheikh — Manager of Motion Design</title>
-<meta name="description" content="Yaseen Sheikh makes invisible products visible: launch films and product films for SaaS. Manager of Motion Design at TestMu AI.">
+<title>Yaseen Sheikh — Motion Designer &amp; Director</title>
+<meta name="description" content="Launch films, product films and motion design for SaaS and brands. Manager of Motion Design at TestMu AI. Watch the 2026 showreel.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yaseen Sheikh — Manager of Motion Design">
-<meta property="og:description" content="Yaseen Sheikh makes invisible products visible: launch films and product films for SaaS. Manager of Motion Design at TestMu AI.">
-<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:title" content="Yaseen Sheikh — Motion Designer &amp; Director">
+<meta property="og:description" content="Launch films, product films and motion design for SaaS and brands. Manager of Motion Design at TestMu AI. Watch the 2026 showreel.">
+<meta property="og:image" content="https://yaseen2sheikh.github.io/assets/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yaseen Sheikh standing in front of his motion design work">
+<meta property="og:url" content="https://yaseen2sheikh.github.io/">
+<meta property="og:site_name" content="Yaseen Sheikh">
+<meta name="twitter:image" content="https://yaseen2sheikh.github.io/assets/img/og.jpg?v=2">
+<link rel="canonical" href="https://yaseen2sheikh.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,300..700&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27/%3E%3Cg fill=%27%23fff%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273%27/%3E%3Ccircle cx=%2721%27 cy=%2711%27 r=%273%27/%3E%3Ccircle cx=%2711%27 cy=%2721%27 r=%273%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%273%27/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=1323386a">
+<link rel="stylesheet" href="css/style.css?v=ca8f23b4">
+<style>
+/* intro: he walks in, a 3-frame negative flash, then he stays as the header and his work comes in behind him. Once per visit; a click, key or scroll skips it. */
+#intro{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;cursor:pointer}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.9);transform-origin:50% 100%;opacity:0;transition:opacity .35s}
+#intro.go video{opacity:1}
+#intro .in-name{position:absolute;left:0;right:0;top:50%;height:1.2em;margin-top:-.6em;text-align:center;font:400 clamp(36px,6.4vw,104px)/1.2 Archivo,Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap;-webkit-mask-size:11px 11px;mask-size:11px 11px;-webkit-mask-position:center;mask-position:center;transition:opacity .18s}
+#intro .in-name i{position:absolute;left:0;right:0;top:0;font-style:normal;mix-blend-mode:screen;will-change:transform}
+#intro .in-name .r{color:#f00}#intro .in-name .g{color:#0f0}#intro .in-name .b{color:#00f}
+#intro .in-box{position:absolute;background:#fff;opacity:0;mix-blend-mode:difference;pointer-events:none}
+#intro.go .in-name,#intro.go .in-box{opacity:0!important}
+#intro .in-skip{position:absolute;right:22px;bottom:20px;font:500 11px/1 Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+#intro-flash{position:fixed;inset:0;z-index:10000;background:#000;display:none;pointer-events:none}
+#intro-flash img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.9);transform-origin:50% 100%;filter:grayscale(1) brightness(1.7) contrast(.8)}
+#intro-flash.on{display:block}
+html.intro-lock,html.intro-lock body{overflow:hidden}
+#intro::after,#intro-flash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,rgba(0,0,0,.82) 62%,#000);pointer-events:none}
+#intro video{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+@media (max-width:809px){#intro video,#intro-flash img{object-fit:cover}#intro video{-webkit-mask-image:none;mask-image:none}}
+</style>
+<script>
+(function(){var skip=false,r=document.documentElement;try{skip=sessionStorage.getItem("intro")==="1"}catch(e){}
+r.classList.add("hero-wait");
+if(skip||matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]nointro\b/.test(location.search))return;
+r.classList.add("intro-lock","has-intro")})();
+</script>
+<link rel="preload" as="image" href="assets/img/me-cut.webp?v=2">
 </head>
 <body data-page="home">
+<div id="intro" hidden aria-hidden="true">
+  <video src="assets/media/intro.mp4?v=2" muted playsinline preload="auto"></video>
+  <span class="in-name"><i class="r">Hey, welcome.</i><i class="g">Hey, welcome.</i><i class="b">Hey, welcome.</i></span>
+  <span class="in-skip">Skip</span>
+</div>
+<div id="intro-flash" aria-hidden="true"><img src="assets/img/me-cut.webp?v=2" alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement,box=document.getElementById("intro"),fl=document.getElementById("intro-flash");
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add("hero-in");root.classList.remove("hero-wait")})})}
+  if(!root.classList.contains("has-intro")){box.remove();fl.remove();addEventListener("DOMContentLoaded",enter);return}
+  var v=box.querySelector("video"),done=false,END=4.0;
+  box.hidden=false;
+  /* "Hey, welcome.": halftone dots grow into the letters while the split colours slide together and the blur clears */
+  (function(){var hw=box.querySelector(".in-name"),L=hw.querySelectorAll("i"),T0=performance.now();
+    function fx(now){if(done||started)return;var t=(now-T0)/1000,k=Math.min(1,t/1.05),e=1-Math.pow(1-k,3.2),d=1.4+Math.pow(k,1.7)*8,s=(1-e)*84;
+      hw.style.opacity=Math.min(1,t/.18);
+      hw.style.filter="blur("+(9*Math.pow(1-k,1.6)).toFixed(1)+"px)";
+      hw.style.webkitMaskImage=hw.style.maskImage=k<1?"radial-gradient(circle,#000 "+d.toFixed(2)+"px,transparent "+(d+1.2).toFixed(2)+"px)":"none";
+      L[0].style.transform="translateX("+(-s).toFixed(1)+"px)";L[2].style.transform="translateX("+s.toFixed(1)+"px)";
+      if(k<1)requestAnimationFrame(fx)}
+    requestAnimationFrame(fx)})();
+  function finish(flash){if(done)return;done=true;try{sessionStorage.setItem("intro","1")}catch(e){}
+    removeEventListener("keydown",onKey);removeEventListener("wheel",onSkip);removeEventListener("touchmove",onSkip);
+    v.pause();scrollTo(0,0);
+    function reveal(){box.remove();fl.remove();root.classList.remove("intro-lock","has-intro");enter()}
+    if(flash){fl.classList.add("on");setTimeout(reveal,100)}else reveal()}   /* the flash lasts 3 frames, as in the reference */
+  function onSkip(){finish(false)} function onKey(e){if(e.key!=="Tab")finish(false)}
+  box.addEventListener("click",onSkip);addEventListener("keydown",onKey);addEventListener("wheel",onSkip,{passive:true});addEventListener("touchmove",onSkip,{passive:true});
+  function watch(){if(done)return;if(v.currentTime>=END)return finish(true);requestAnimationFrame(watch)}
+  v.addEventListener("ended",function(){finish(true)});v.addEventListener("error",function(){finish(false)});
+  var started=false,ok=false;v.addEventListener("play",function(){if(!ok)v.pause()});v.addEventListener("playing",function(){if(ok&&!started){started=true;box.classList.add("go");watch()}});
+  setTimeout(function(){if(done)return;ok=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){finish(false)})},1450);   /* the line lands first */
+  setTimeout(function(){if(!started)finish(false)},5200);   /* slow connection: do not make people wait */
+  setTimeout(function(){finish(true)},13000);
+})();
+</script>
 <div id="app"></div>
 <noscript>
   <div style="padding:40px;font-family:sans-serif;color:#fff;background:#000">
@@ -26,8 +96,11 @@
     <p>This site needs JavaScript to play the films. Write to yaseen2sheikh@gmail.com.</p>
   </div>
 </noscript>
-<script src="js/content.js?v=578206fc"></script>
-<script src="js/site.js?v=d669efb1"></script>
+<script src="js/content.js?v=80a245b7"></script>
+<script src="js/site.js?v=92fec996"></script>
+<script src="js/extras.js?v=32b760fa"></script>
+<script src="js/hero.js?v=f270e714"></script>
+<script src="js/game.js?v=7cf7e386"></script>
 <script src="js/dots.js?v=39252aae"></script>
 </body>
 </html>

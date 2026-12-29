@@ -22,11 +22,11 @@
 #intro{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;cursor:pointer}
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.9);transform-origin:50% 100%;opacity:0;transition:opacity .35s}
 #intro.go video{opacity:1}
-#intro .in-name{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 20px;font:400 clamp(24px,3.4vw,52px)/1.12 Archivo,Arial,sans-serif;letter-spacing:-.01em;color:#fff;transition:opacity .25s}
-#intro .in-name b,#intro .in-name i{display:block;font-weight:400;font-style:normal;opacity:0;transform:translateY(16px);animation:inl .7s cubic-bezier(.214,0,0,1) .15s forwards}
-#intro .in-name i{color:#9a9a9a;animation-delay:.7s}
-@keyframes inl{to{opacity:1;transform:none}}
-#intro.go .in-name{opacity:0}
+#intro .in-name{position:absolute;left:0;right:0;top:50%;height:1.2em;margin-top:-.6em;text-align:center;font:400 clamp(36px,6.4vw,104px)/1.2 Archivo,Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap;-webkit-mask-size:9px 9px;mask-size:9px 9px;-webkit-mask-position:center;mask-position:center;transition:opacity .18s}
+#intro .in-name i{position:absolute;left:0;right:0;top:0;font-style:normal;mix-blend-mode:screen;will-change:transform,clip-path}
+#intro .in-name .r{color:#f00}#intro .in-name .g{color:#0f0}#intro .in-name .b{color:#00f}
+#intro .in-box{position:absolute;background:#fff;opacity:0;mix-blend-mode:difference;pointer-events:none}
+#intro.go .in-name,#intro.go .in-box{opacity:0!important}
 #intro .in-skip{position:absolute;right:22px;bottom:20px;font:500 11px/1 Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
 #intro-flash{position:fixed;inset:0;z-index:10000;background:#000;display:none;pointer-events:none}
 #intro-flash img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.9);transform-origin:50% 100%;filter:grayscale(1) brightness(1.7) contrast(.8)}
@@ -46,7 +46,7 @@ r.classList.add("intro-lock","has-intro")})();
 <body data-page="home">
 <div id="intro" hidden aria-hidden="true">
   <video src="assets/media/intro.mp4" muted playsinline preload="auto"></video>
-  <span class="in-name"><b>Hey, welcome.</b><i>Let me dance for you first.</i></span>
+  <span class="in-name"><i class="r">Hey, welcome.</i><i class="g">Hey, welcome.</i><i class="b">Hey, welcome.</i></span><b class="in-box"></b><b class="in-box"></b><b class="in-box"></b><b class="in-box"></b>
   <span class="in-skip">Skip</span>
 </div>
 <div id="intro-flash" aria-hidden="true"><img src="assets/img/me-cut.webp" alt=""></div>
@@ -55,8 +55,19 @@ r.classList.add("intro-lock","has-intro")})();
   var root=document.documentElement,box=document.getElementById("intro"),fl=document.getElementById("intro-flash");
   function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add("hero-in");root.classList.remove("hero-wait")})})}
   if(!root.classList.contains("has-intro")){box.remove();fl.remove();addEventListener("DOMContentLoaded",enter);return}
-  var v=box.querySelector("video"),done=false,END=5.2;
+  var v=box.querySelector("video"),done=false,END=4.0;
   box.hidden=false;
+  /* "Hey, welcome.": halftone dots grow into the letters while the colours split, slices jump and boxes flicker, then it snaps sharp */
+  (function(){var hw=box.querySelector(".in-name"),L=hw.querySelectorAll("i"),B=box.querySelectorAll(".in-box"),T0=performance.now(),last=-1,R=Math.random;
+    function fx(now){if(done||started)return;var t=(now-T0)/1000,k=Math.min(1,t/.8),e=1-Math.pow(1-k,4),d=.6+e*6.8,step=Math.floor(t/.055),g=t<.6;
+      hw.style.filter="blur("+(18*(1-e)).toFixed(1)+"px)";
+      hw.style.webkitMaskImage=hw.style.maskImage=k<1?"radial-gradient(circle,#000 "+d.toFixed(2)+"px,transparent "+(d+1).toFixed(2)+"px)":"none";
+      if(g&&step!==last){last=step;var w=hw.offsetWidth,h=hw.offsetHeight,r=hw.getBoundingClientRect();
+        for(var i=0;i<3;i++){var a=R()*60,b=R()*(70-a);L[i].style.transform="translate("+((R()-.5)*180*(1-e)).toFixed(0)+"px,"+((R()-.5)*14).toFixed(0)+"px)";L[i].style.clipPath=R()<.65?"inset("+a.toFixed(0)+"% 0 "+b.toFixed(0)+"% 0)":"none"}
+        for(var j=0;j<B.length;j++){var bw=40+R()*w*.22,bh=6+R()*h*.5;B[j].style.cssText="left:"+(r.left+w*.2+R()*w*.6-bw/2).toFixed(0)+"px;top:"+(r.top-h*.3+R()*h*1.5).toFixed(0)+"px;width:"+bw.toFixed(0)+"px;height:"+bh.toFixed(0)+"px;opacity:"+(R()<.7?1:0)}}
+      if(!g){var s=(1-e)*26;L[0].style.transform="translateX("+(-s).toFixed(1)+"px)";L[1].style.transform="none";L[2].style.transform="translateX("+s.toFixed(1)+"px)";for(var i2=0;i2<3;i2++)L[i2].style.clipPath="none";for(var j2=0;j2<B.length;j2++)B[j2].style.opacity=0}
+      requestAnimationFrame(fx)}
+    requestAnimationFrame(fx)})();
   function finish(flash){if(done)return;done=true;try{sessionStorage.setItem("intro","1")}catch(e){}
     removeEventListener("keydown",onKey);removeEventListener("wheel",onSkip);removeEventListener("touchmove",onSkip);
     v.pause();scrollTo(0,0);
@@ -67,8 +78,8 @@ r.classList.add("intro-lock","has-intro")})();
   function watch(){if(done)return;if(v.currentTime>=END)return finish(true);requestAnimationFrame(watch)}
   v.addEventListener("ended",function(){finish(true)});v.addEventListener("error",function(){finish(false)});
   var started=false,ok=false;v.addEventListener("play",function(){if(!ok)v.pause()});v.addEventListener("playing",function(){if(ok&&!started){started=true;box.classList.add("go");watch()}});
-  setTimeout(function(){if(done)return;ok=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){finish(false)})},1900);   /* the line is read first */
-  setTimeout(function(){if(!started)finish(false)},6000);   /* slow connection: do not make people wait */
+  setTimeout(function(){if(done)return;ok=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){finish(false)})},1250);   /* the line lands first */
+  setTimeout(function(){if(!started)finish(false)},5200);   /* slow connection: do not make people wait */
   setTimeout(function(){finish(true)},13000);
 })();
 </script>

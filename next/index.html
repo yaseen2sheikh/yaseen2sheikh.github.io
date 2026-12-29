@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,300..700&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27/%3E%3Cg fill=%27%23fff%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273%27/%3E%3Ccircle cx=%2721%27 cy=%2711%27 r=%273%27/%3E%3Ccircle cx=%2711%27 cy=%2721%27 r=%273%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%273%27/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=a1233a9d">
+<link rel="stylesheet" href="css/style.css?v=f4a4427a">
 <style>
 /* intro: he walks in, a 3-frame negative flash, then he stays as the header and his work comes in behind him. Once per visit; a click, key or scroll skips it. */
 #intro{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;cursor:pointer}
@@ -32,6 +32,7 @@
 #intro-flash img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.9);transform-origin:50% 100%;filter:grayscale(1) brightness(1.7) contrast(.8)}
 #intro-flash.on{display:block}
 html.intro-lock,html.intro-lock body{overflow:hidden}
+#intro::after,#intro-flash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,rgba(0,0,0,.82) 62%,#000);pointer-events:none}
 #intro video{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
 @media (max-width:809px){#intro video,#intro-flash img{object-fit:cover}#intro video{-webkit-mask-image:none;mask-image:none}}
 </style>
@@ -89,10 +90,11 @@ r.classList.add("intro-lock","has-intro")})();
     <p>This site needs JavaScript to play the films. Write to yaseen2sheikh@gmail.com.</p>
   </div>
 </noscript>
-<script src="js/content.js?v=7a96e39d"></script>
-<script src="js/site.js?v=29ddb60a"></script>
+<script src="js/content.js?v=fe64b493"></script>
+<script src="js/site.js?v=02119d80"></script>
+<script src="js/extras.js?v=32b760fa"></script>
 <script src="js/hero.js?v=f270e714"></script>
-<script src="js/game.js?v=1ce06d57"></script>
+<script src="js/game.js?v=7cf7e386"></script>
 <script src="js/dots.js?v=39252aae"></script>
 </body>
 </html>

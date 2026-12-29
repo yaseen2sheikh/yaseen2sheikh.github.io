@@ -138,7 +138,6 @@
       ${S.cta.line ? `<p class="body fx cta-line">${esc(S.cta.line)}</p>` : ""}
       <div class="fx">${reach("center")}</div>
       <div class="cta-links fx">
-        <a class="link-up" href="mailto:${esc(S.links.email)}">${esc(S.links.email)} ${icon.up}</a>
         ${S.links.instagram ? `<a class="link-up" href="${esc(S.links.instagram)}" target="_blank" rel="noopener">Instagram ${icon.up}</a>` : ""}
         ${S.links.linkedin ? `<a class="link-up" href="${esc(S.links.linkedin)}" target="_blank" rel="noopener">LinkedIn ${icon.up}</a>` : ""}
       </div>
@@ -149,10 +148,7 @@
       ${giant()}
       <div class="foot-row">
         <a href="${S.links.instagram ? esc(S.links.instagram) : U.contact}"${ext(S.links.instagram)}>${esc(S.handle)}</a>
-        <span class="foot-mid">
-          ${S.links.tel ? `<a href="tel:${esc(S.links.tel)}">${esc(S.links.phone)}</a>` : `<a href="mailto:${esc(S.links.email)}">${esc(S.links.email)}</a>`}
-          ${S.links.resume ? `<a href="${esc(S.links.resume)}" target="_blank" rel="noopener">Resume ${icon.up}</a>` : ""}
-        </span>
+        <span class="foot-mid"><span>${esc(S.location.city)}, ${esc(S.location.country)}</span></span>
         <a href="#top">Back to top</a>
       </div>
     </footer>`;
@@ -214,10 +210,11 @@
             </a>
           </article>`).join("")}
         </div>
+        ${L.fact ? `<p class="launch-fact fx">${L.fact.map((f) => `<b>${esc(f[0])}</b> <span>${esc(f[1])}</span>`).join('<i>in</i>')}</p>` : ""}
         <div class="sec-more fx"><a class="link-up" href="${L.filter ? U.filter(L.filter) : U.work}">${esc(L.more || "All work")} ${icon.up}</a></div>
       </section>`; };
     const layout = ["full-tablet", "full-tablet", "", "", "full-tablet", "full-tablet"];
-    const heroMode = new URLSearchParams(location.search).get("hero") || S.heroMode, reel = heroMode === "reel" && S.montage, me = heroMode === "portrait" && S.me;
+    const heroMode = document.body.dataset.hero || new URLSearchParams(location.search).get("hero") || S.heroMode, glass = heroMode === "glass" && S.glass, gt = glass && bySlug(glass.tile), reel = heroMode === "reel" && S.montage, me = heroMode === "portrait" && S.me;
     const meCards = me ? me.cards.map(bySlug).filter((p) => p && p.card) : [];
     const year = new Date().getFullYear();
     /* reference layout: thread and milestone cards fill a whole column, short messages stack two per column */
@@ -266,7 +263,20 @@
     const brandCard = (b) => `<div class="brand${b.logo ? " has-logo" : ""}${b.wide ? " wide" : ""}" style="--bc:${esc(b.color || "#222")}">${b.logo ? `<span class="lg"><img class="lg-w" src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" draggable="false"></span>` : `<b>${esc(b.name)}</b>`}<span class="label">${esc(b.name)}</span></div>`;
     const brandList = S.brands.map((b) => (typeof b === "string" ? { name: b } : b));
     return `
-${me ? `
+${glass ? `
+      <section class="hero hero-glass" data-glass data-video="${esc(glass.video)}" data-poster="${esc(glass.poster)}">
+        <canvas></canvas>
+        <div class="gl-ui">
+          <h1 class="d2">${glass.title.map(esc).join("<br>")}</h1>
+          <p class="gl-sub d3">${esc(glass.sub)}</p>
+          <div class="gl-btns d3"><a class="gl-btn k" href="${esc(S.showreel.src)}" data-play="${esc(S.showreel.src)}" data-title="${esc(S.name.full)} — Showreel">PLAY SHOWREEL</a><a class="gl-btn o" href="${U.work}">EXPLORE WORK</a></div>
+          <div class="gl-stat d4"><b>[${esc(glass.stat[0])}<sup>+</sup>]</b><span>${glass.stat.slice(1).map(esc).join("<br>")}</span></div>
+          ${gt ? `<a class="gl-tile d4" href="${U.proj(gt.slug)}" style="background-image:url(${esc(gt.card.poster)})"><span>[ ] ${esc(gt.title)}</span></a>` : ""}
+          <div class="gl-px a d5"><b>${icon.play}</b></div><div class="gl-px b d5"></div><div class="gl-px c d5"></div><div class="gl-px d d5"></div>
+          <a class="gl-card d5" href="${esc(S.showreel.src)}" data-play="${esc(S.showreel.src)}" data-title="${esc(S.name.full)} — Showreel">${glass.card.map(esc).join("<br>")}<i>${icon.up}</i></a>
+          <div class="gl-tag d5">${esc(glass.tag)}</div>
+        </div>
+      </section>` : me ? `
       <section class="hero hero-me">
         <div class="me-ring" data-ring2>${meCards.map((p) => `<a class="me-card" href="${U.proj(p.slug)}" aria-label="${esc(p.title)}" data-cursor><img src="${esc(p.card.poster)}" alt="" loading="eager" draggable="false"></a>`).join("")}</div>
         <img class="me-cut" src="${esc(me.cut)}" alt="${esc(S.name.full)}">

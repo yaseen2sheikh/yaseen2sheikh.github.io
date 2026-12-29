@@ -1458,3 +1458,62 @@ html.hero-in .me-row { transition-delay: .98s; }
   .me-row p { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav, .me-hi, .me-copy h1 i, .me-row, .me-card { transition: none; } }
+
+/* ================= Dec 29: the 13 fixes ================= */
+/* 2 showreel sits in a rounded box with side margins */
+.mtg-stage { margin: 10px auto 0; width: 86%; }
+.mtg { border-radius: calc(20px + 14px * (1 - var(--k))); transform: scale(calc(.72 + .28 * var(--k))); }
+@media (max-width: 809px) { .mtg-stage { width: 100%; } .mtg { border-radius: 14px; } }
+/* 3 logo hover: light card with the logo turned solid black */
+.brand.has-logo:hover .lg-w { opacity: 1; filter: brightness(0); }
+/* 4 selected work: side margins, no pager dots */
+#portfolio .cards { padding: 0 clamp(0px, 5vw, 96px); }
+.pager { display: none; }
+.card-cap { grid-template-columns: 1fr auto; }
+@media (max-width: 809px) { .card-cap { grid-template-columns: 1fr auto; } }
+/* 6 one fact line under the AI launches */
+.launch-fact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-top: 44px; padding-top: 22px; border-top: 1px solid #1c1c1c; font-family: var(--display); text-transform: uppercase; letter-spacing: .6px; font-size: 14px; color: #cfcfcf; }
+.launch-fact b { font-weight: 400; font-size: clamp(44px, 6vw, 96px); line-height: .9; color: #fff; letter-spacing: -.02em; }
+.launch-fact i { font-style: normal; color: #6f6f6f; }
+/* 7 the header figure fades out at the bottom, no hard cut */
+.hero.hero-me::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(transparent, rgba(0,0,0,.82) 62%, #000); z-index: 2; pointer-events: none; }
+@media (max-width: 809px) { .hero.hero-me::after { height: 52%; background: linear-gradient(transparent, rgba(0,0,0,.9) 55%, #000); } }
+/* 8 poster cut-outs may reach past the poster's sides; only the bottom is clipped */
+.poster-fig { overflow: visible; clip-path: inset(-30% -40% 0 -40% round 0 0 10px 10px); }
+/* 10 the Slack wall can be dragged and scrolled */
+.wall { overflow-x: auto; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+.wall::-webkit-scrollbar { display: none; }
+.wall.drag { cursor: grabbing; user-select: none; }
+.wall .track { animation: none !important; transform: none !important; }
+/* 12 copied note */
+.copied-note { position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 20px); padding: 11px 20px; border-radius: 60px; background: var(--lime); color: #000; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .4px; text-transform: uppercase; opacity: 0; pointer-events: none; z-index: 12000; transition: opacity .3s, transform .5s cubic-bezier(.214, 0, 0, 1); }
+.copied-note.on { opacity: 1; transform: translate(-50%, 0); }
+.foot-mid span { opacity: .7; }
+
+/* ================= glass.html: the orange glass header ================= */
+.hero.hero-glass { height: 100vh; height: 100svh; min-height: 600px; max-height: none; padding: 0; background: #e8731a; overflow: hidden; font-family: "Inter Tight", var(--text); color: #fff; }
+.hero-glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gl-ui { position: absolute; inset: 0; pointer-events: none; }
+.gl-ui a { pointer-events: auto; color: inherit; }
+.gl-ui > * { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.214,0,0,1), transform .9s cubic-bezier(.214,0,0,1); }
+.gl-ui.in > * { opacity: 1; transform: none; }
+.gl-ui.in > .d2 { transition-delay: .08s; } .gl-ui.in > .d3 { transition-delay: .2s; } .gl-ui.in > .d4 { transition-delay: .34s; } .gl-ui.in > .d5 { transition-delay: .48s; }
+.gl-ui h1 { position: absolute; left: 3.6vw; top: 17vh; font-family: inherit; font-weight: 400; font-size: clamp(44px, 7.4vw, 124px); line-height: .9; letter-spacing: -.035em; text-transform: none; }
+.gl-sub { position: absolute; left: 3.6vw; top: calc(17vh + clamp(88px, 14.4vw, 236px)); font-size: 15px; line-height: 1.3; max-width: 15em; }
+.gl-btns { position: absolute; left: 3.6vw; top: calc(17vh + clamp(150px, 20.5vw, 330px)); display: flex; gap: 1.2vw; }
+.gl-btn { height: 46px; padding: 0 3vw; display: grid; place-items: center; font-size: 12px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
+.gl-btn.k { background: #000; } .gl-btn.o { border: 1.5px solid #fff; }
+.gl-stat { position: absolute; left: 3.6vw; bottom: 16vh; display: flex; align-items: center; gap: 18px; font-family: "JetBrains Mono", monospace; font-size: 14px; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; }
+.gl-stat b { font-family: "Inter Tight", var(--text); font-weight: 400; font-size: 44px; letter-spacing: -.02em; } .gl-stat b sup { font-size: 20px; }
+.gl-tile { position: absolute; right: 0; top: 26vh; width: 13vw; min-width: 128px; aspect-ratio: 1 / 1; background: #111 center / cover; }
+.gl-tile span { position: absolute; left: 10px; right: 10px; bottom: 10px; font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.25; letter-spacing: .03em; text-transform: uppercase; text-shadow: 0 1px 8px #000; }
+.gl-card { position: absolute; left: 38.4vw; bottom: 10vh; width: 32.4vw; height: 12vh; min-height: 78px; background: #fff; color: #000 !important; padding: 1.6vh 1.2vw; font-size: clamp(17px, 2.05vw, 30px); line-height: 1; letter-spacing: -.02em; font-weight: 500; }
+.gl-card i { position: absolute; right: 1vw; top: 1.4vh; } .gl-card i svg { width: 12px; height: 12px; }
+.gl-px { position: absolute; background: #fff; }
+.gl-px.a { left: 70.8vw; bottom: 22vh; width: 11.2vw; height: 6vh; } .gl-px.a b { position: absolute; right: .5vw; top: 50%; translate: 0 -50%; width: 34px; height: 34px; background: #000; color: #fff; display: grid; place-items: center; } .gl-px.a b svg { width: 11px; height: 11px; }
+.gl-px.b { left: 20.4vw; bottom: 5vh; width: 5vw; height: 5vh; } .gl-px.c { left: 25.4vw; bottom: 0; width: 13vw; height: 5vh; } .gl-px.d { left: 38.4vw; bottom: 5vh; width: 22.6vw; height: 5vh; }
+.gl-tag { position: absolute; right: 0; bottom: 16vh; width: 13vw; min-width: 128px; height: 8.2vh; min-height: 54px; background: #000; color: #f47a16; font-family: "JetBrains Mono", monospace; font-size: 13px; display: flex; align-items: flex-end; padding: 10px; }
+@media (max-width: 809px) {
+  .gl-ui h1 { top: 13vh; font-size: 15vw; left: 20px; } .gl-sub { left: 20px; top: calc(13vh + 30vw); font-size: 13px; } .gl-btns { left: 20px; top: calc(13vh + 44vw); gap: 8px; } .gl-btn { padding: 0 18px; height: 42px; }
+  .gl-tile, .gl-px, .gl-tag { display: none; } .gl-stat { left: 20px; bottom: 19vh; } .gl-stat b { font-size: 34px; } .gl-card { left: 5vw; width: 90vw; bottom: 5vh; height: 11vh; font-size: 20px; padding: 12px; }
+}

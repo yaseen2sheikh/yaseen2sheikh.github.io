@@ -37,7 +37,7 @@ window.SITE = {
   ],
 
   /* ---------- HOME: hero ---------- */
-  heroPhoto: "assets/img/me-banner.jpg",
+  heroPhoto: "",   /* 1: desk photo removed */
   heroLines: [
     "I run motion at TestMu AI",
     "the films, the team,",
@@ -49,7 +49,7 @@ window.SITE = {
         cards: ["testmu-conference-2026", "connect-machine", "primerole", "cham-beauty", "agent-assurance-film", "embody-motion-film", "kane-ai", "agent-testing-launch", "hyperexecute-wells-fargo", "venus-launch", "kane-cli-test-inbox", "testmu-ai-rebrand-teaser", "kane-exploration-launch", "testmu-conference-2025"] },
   showreel: { src: F + "w-montage.mp4?v=3", label: "Play showreel", note: "0:29" },
   /* ---------- HOME: showreel fold ---------- */
-  montage: { label: ["00", "Showreel", "2026"], video: A + "montage.mp4?v=3", poster: A + "montage.jpg", full: F + "w-montage.mp4?v=3", title: "Yaseen Sheikh: Showreel 2026", play: "Play with sound", note: "0:29" },
+  montage: { label: ["00", "Showreel", "2026"], video: A + "montage.mp4?v=3", poster: A + "montage.jpg", full: F + "w-montage.mp4?v=3", title: "Yaseen Sheikh: Showreel 2026", play: "Sound on", note: "0:29" },
 
   /* ---------- HOME: clients strip ---------- */
   intro: { label: ["01", "Clients", "Brands + products"] },
@@ -70,7 +70,11 @@ window.SITE = {
   ],
 
   /* ---------- HOME: the 20-second game before the contact section (delete this line to remove it) ---------- */
-  game: { label: ["11", "Take a break", "20 seconds"], title: "Dodge the feedback", sub: "Survive 20 seconds of client notes. Move with your mouse, your finger or the arrow keys." },
+  game: { label: ["11", "Take a break", "20 seconds"], title: "Build the film", sub: "Catch every piece in 20 seconds. Move with your mouse, your finger or the arrow keys." },
+
+  /* ---------- glass.html: the orange glass header ---------- */
+  glass: { video: A + "glass.mp4", poster: A + "glass.jpg", title: ["Motion", "designer"], sub: "Motion that feels intentional, not decorative.", stat: ["7", "Years", "in", "motion"],          // CONFIRM 7+
+           tile: "testmu-conference-2026", card: ["Showreel", "2026"], tag: "MOTION DESIGN" },
 
   /* ---------- HOME: best work first ---------- */
   portfolio: {
@@ -84,7 +88,7 @@ window.SITE = {
   launch: {
     id: "launch",
     label: ["03", "Motion graphics", "Launches + product films"],
-    title: ["Motion graphics", "launches"],
+    title: ["Launch", "films"],
     sub: "Launches and product films where the product carries the story. No presenter: design, motion and sound do the talking.",
     films: ["kane-ai", "agent-testing-launch", "kane-cli-test-inbox", "kane-cli-script-sql-executor", "hyperexecute-wells-fargo", "testmu-ai-rebrand-teaser", "testmu-conference-2025", "github-copilot"],
     more: "All films",
@@ -98,6 +102,7 @@ window.SITE = {
     sub: "Launch films for TestMu AI's agent products, with the people who built them on camera. I set the idea and the look for each one, directed the edit and signed off every frame.",
     films: ["kane-exploration-launch", "embody-agent-cloud-launch", "venus-launch", "venus-eval-launch", "revocation-testing-launch"],
     more: "All launch films", filter: "launch",
+    fact: [["8", "launch videos"], ["24", "days"]],          // his numbers (29 Dec)
   },
 
   /* ---------- HOME: Shorts strip ---------- */

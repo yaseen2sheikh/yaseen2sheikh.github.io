@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Glass header prototype</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:"Inter Tight",Arial,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;inset:0;pointer-events:none}
+.ui>*{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.214,0,0,1),transform .9s cubic-bezier(.214,0,0,1)}
+.ui.in>*{opacity:1;transform:none}
+.ui.in>.d1{transition-delay:.08s}.ui.in>.d2{transition-delay:.18s}.ui.in>.d3{transition-delay:.28s}.ui.in>.d4{transition-delay:.4s}.ui.in>.d5{transition-delay:.52s}
+a{color:inherit;text-decoration:none;pointer-events:auto}
+.logo{position:absolute;left:3.6vw;top:3.2vh;font-size:22px;font-weight:500;letter-spacing:-.01em}.logo sup{font-size:10px}
+.nav{position:absolute;right:17vw;top:3.7vh;display:flex;gap:3vw;font-size:13px}
+.contact{position:absolute;right:0;top:0;width:13vw;min-width:128px;height:8.2vh;min-height:54px;background:#fff;color:#000;display:grid;place-items:center;font-size:13px;font-weight:500;letter-spacing:.02em}
+h1{position:absolute;left:3.6vw;top:15vh;font-weight:400;font-size:clamp(44px,7.4vw,124px);line-height:.9;letter-spacing:-.035em}
+.sub{position:absolute;left:3.6vw;top:calc(15vh + clamp(88px,14.4vw,236px));font-size:15px;line-height:1.3;max-width:15em}
+.btns{position:absolute;left:3.6vw;top:calc(15vh + clamp(150px,20.5vw,330px));display:flex;gap:1.2vw}
+.btn{height:46px;padding:0 3vw;display:grid;place-items:center;font-size:12px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.btn.k{background:#000}.btn.o{border:1.5px solid #fff}
+.stat{position:absolute;left:3.6vw;bottom:16vh;display:flex;align-items:center;gap:18px;font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.2;letter-spacing:.02em}
+.stat b{font-family:"Inter Tight";font-weight:400;font-size:44px;letter-spacing:-.02em}.stat b sup{font-size:20px}
+.tile{position:absolute;right:0;top:24vh;width:13vw;min-width:128px;aspect-ratio:1/1;background:#111 center/cover}
+.tile span{position:absolute;left:10px;bottom:10px;font-family:"JetBrains Mono",monospace;font-size:10px;line-height:1.25;letter-spacing:.03em}
+.card{position:absolute;left:38.4vw;bottom:10vh;width:32.4vw;height:12vh;min-height:78px;background:#fff;color:#000;padding:1.6vh 1.2vw;font-size:clamp(17px,2.05vw,30px);line-height:1;letter-spacing:-.02em;font-weight:500}
+.card i{position:absolute;right:1vw;top:1.4vh;font-style:normal;font-size:14px}
+.px{position:absolute;background:#fff}
+.px.a{left:70.8vw;bottom:22vh;width:11.2vw;height:6vh}.px.a b{position:absolute;right:.5vw;top:50%;translate:0 -50%;width:34px;height:34px;background:#000;color:#fff;display:grid;place-items:center;font-size:13px}
+.px.b{left:20.4vw;bottom:5vh;width:5vw;height:5vh}.px.c{left:25.4vw;bottom:0;width:13vw;height:5vh}.px.d{left:38.4vw;bottom:5vh;width:22.6vw;height:5vh}
+.ai{position:absolute;right:0;bottom:16vh;width:13vw;min-width:128px;height:8.2vh;min-height:54px;background:#000;color:#f47a16;font-family:"JetBrains Mono",monospace;font-size:13px;display:flex;align-items:flex-end;padding:10px}
+.hint{position:absolute;left:50%;bottom:1.4vh;translate:-50% 0;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;opacity:.0}
+.ui.in>.hint{opacity:.75}
+@media (max-width:809px){
+ .nav{display:none}.contact{width:120px}h1{top:12vh;font-size:15vw}.sub{top:calc(12vh + 30vw);font-size:13px}.btns{top:calc(12vh + 44vw);gap:8px}.btn{padding:0 18px;height:42px}
+ .tile,.px.a,.px.b,.px.c,.px.d,.ai{display:none}.stat{bottom:19vh}.stat b{font-size:34px}.card{left:5vw;width:90vw;bottom:5vh;height:11vh;font-size:20px;padding:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="ui" id="ui">
+  <a class="logo d1" href="../index.html">Yaseen<sup>®</sup></a>
+  <nav class="nav d1"><a href="../work.html">Work</a><a href="../index.html#launch">Launches</a><a href="../index.html#about">About</a><a href="../index.html#shorts">Shorts</a></nav>
+  <a class="contact d1" href="../contact.html">CONTACT</a>
+  <h1 class="d2">Motion<br>designer</h1>
+  <p class="sub d3">Motion that feels intentional, not decorative.</p>
+  <div class="btns d3"><a class="btn k" href="../index.html#montage">PLAY SHOWREEL</a><a class="btn o" href="../work.html">EXPLORE WORK</a></div>
+  <div class="stat d4"><b>[7<sup>+</sup>]</b><span>YEARS<br>IN<br>MOTION</span></div>
+  <a class="tile d4" href="../project.html?p=testmu-conference-2026" style="background-image:url(../assets/media/w-testmu-2026.jpg)"><span>[ ] TESTMU<br>&nbsp;&nbsp;&nbsp;&nbsp;CONF 2026</span></a>
+  <div class="px a d5"><b>▶</b></div><div class="px b d5"></div><div class="px c d5"></div><div class="px d d5"></div>
+  <a class="card d5" href="../index.html#montage">Showreel<br>2026<i>↗</i></a>
+  <div class="ai d5">MOTION DESIGN</div>
+  <span class="hint">MOVE YOUR CURSOR · CLICK THE GLASS · R TO REPLAY</span>
+</div>
+<script>
+(() => {
+const cv = document.getElementById("gl"), gl = cv.getContext("webgl2", { antialias: false, alpha: false });
+if (!gl) { document.body.style.background = "#f26a00"; document.getElementById("ui").classList.add("in"); return; }
+const VS = `#version 300 es
+in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+const FS = `#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 uRes; uniform float uT, uReveal, uWalk, uArm, uFs, uBlob;
+uniform vec2 uC, uHand;
+uniform vec3 uB[8]; uniform vec4 uR[8];
+float sdBox(vec2 p, vec2 b, float r){ vec2 q = abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+float sdCap(vec2 p, vec2 a, vec2 b, float r){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
+float smin(float a, float b, float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+vec2 handPos(){ return mix(vec2(-.08,-.27), vec2(-.215,-.075), uArm) + uHand; }
+vec3 scene(vec2 p){
+  float g = length((p - vec2(uC.x-.04,.03))*vec2(.85,1.));
+  vec3 c = mix(vec3(1.,.66,.26), vec3(.96,.44,.0), smoothstep(0.,.62,g));
+  c = mix(c, vec3(.86,.33,.0), smoothstep(.5,1.25,g));
+  vec2 q = (p - vec2(uC.x+uWalk, uC.y))/uFs;
+  q.y -= .006*sin(uWalk*22.)*step(.001,abs(uWalk));
+  float head = length((q-vec2(0.,.215))*vec2(1.,.84))-.083;
+  float torso = sdBox(q-vec2(0.,-.36), vec2(.18,.32), .14);
+  float body = smin(head, torso, .07);
+  vec2 H = handPos();
+  body = smin(body, sdCap(q, vec2(-.14,-.07), H+vec2(.03,-.03), .046), .05);
+  float ab = smoothstep(.055,-.075,body);
+  c = mix(c, vec3(.33,.15,.02), ab*.9);
+  c = mix(c, vec3(.17,.07,.01), smoothstep(-.03,-.2,body)*.42);
+  float dv = sdBox(q-vec2(0.,.224), vec2(.068,.019), .013);
+  c = mix(c, vec3(.15,.055,.0), smoothstep(.014,-.01,dv));
+  c = mix(c, vec3(.9,.4,.02), smoothstep(-.004,-.014,dv)*.92);
+  float hand = length((q-H)*vec2(1.,.9))-.058;
+  float ang[5] = float[5](2.72,2.2,1.76,1.3,.52); float len[5] = float[5](.095,.12,.128,.112,.078);
+  for(int i=0;i<5;i++){ vec2 d = vec2(cos(ang[i]),sin(ang[i])); hand = smin(hand, sdCap(q, H+d*.042, H+d*(.042+len[i]), .0165), .016); }
+  float sh = mix(.05,.0045,uArm);
+  float ha = smoothstep(sh,-sh,hand)*smoothstep(.15,.5,uArm);
+  c += vec3(1.,.42,.06)*exp(-abs(hand)*42.)*.2*uArm*(1.-ha);
+  c = mix(c, vec3(.13,.05,.012), ha*.96);
+  return c;
+}
+void main(){
+  vec2 p = (gl_FragCoord.xy-.5*uRes)/uRes.y;
+  vec2 d = vec2(0.); float hl = 0.;
+  for(int i=0;i<8;i++){
+    float age = uT-uR[i].z; if(age<0.||age>5.||uR[i].w<=0.) continue;
+    vec2 v = p-uR[i].xy; float r = length(v)+1e-4; float w = r-age*.5;
+    float env = exp(-w*w*70.)*exp(-age*.85)*uR[i].w; float s = sin(w*62.);
+    d += v/r*s*env*.02; hl += max(s,0.)*env;
+  }
+  vec3 col = vec3(scene(p+d*.7).r, scene(p+d).g, scene(p+d*1.35).b);
+  col += vec3(1.,.82,.55)*hl*.16;
+  vec2 pp = p+d*.6; float f = 0., fs = 0.; vec2 gr = vec2(0.);
+  for(int i=0;i<8;i++){ float rr = uB[i].z*uBlob; if(rr<=0.) continue; vec2 v = pp-uB[i].xy; float d2 = dot(v,v)+1e-6; f += rr*rr/d2; gr += -2.*rr*rr*v/(d2*d2);
+    vec2 vs = v-vec2(.012,-.018); fs += rr*rr/(dot(vs,vs)+1e-6); }
+  col *= 1.-.3*smoothstep(.55,1.1,fs);
+  float aa = clamp((f-1.)/(fwidth(f)+1e-5),0.,1.);
+  if(aa>0.){
+    float z = sqrt(clamp(1.-1./f,0.,1.)); vec3 n = normalize(vec3(-normalize(gr+1e-6)*sqrt(1.-z*z), z+.02));
+    vec3 r = reflect(vec3(0.,0.,-1.), n);
+    vec3 e = vec3(.012,.008,.006);
+    e += vec3(1.)*smoothstep(.5,.72,r.y)*smoothstep(.98,.8,r.y);
+    e += vec3(1.)*smoothstep(.04,.0,abs(r.x+.5-.3*r.y)-.035)*smoothstep(-.6,.2,r.y)*.9;
+    e += vec3(1.,.42,.04)*smoothstep(-.35,-.9,r.y)*.6;
+    e = mix(e, vec3(1.,.6,.2), pow(1.-n.z,4.)*.5);
+    col = mix(col, e, aa);
+  }
+  col *= uReveal; col += (hash(gl_FragCoord.xy+uT)-.5)*.022;
+  o = vec4(col,1.);
+}`;
+const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const la = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+const U = (n) => gl.getUniformLocation(pr, n);
+const ui = document.getElementById("ui"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 1, H = 1, A = 1, C = [0, 0], FSC = 1;
+const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); W = cv.width = Math.round(innerWidth * d); H = cv.height = Math.round(innerHeight * d); A = W / H; gl.viewport(0, 0, W, H);
+  if (A < 1) { FSC = 0.86; C = [0.06, -0.06]; } else { FSC = 1; C = [A * 0.14, 0]; } };
+addEventListener("resize", size); size();
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4), ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+/* blobs: home offsets from the hand, radius */
+const HOME = [[.02,.03,.05],[.085,.085,.04],[.075,-.02,.036],[-.045,.075,.03],[.03,-.075,.034],[.135,.03,.024],[-.075,-.02,.022],[.0,0,0]];
+const B = HOME.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, s: 0 }));
+const R = Array.from({ length: 8 }, () => [0, 0, -99, 0]); let ri = 0;
+const ripple = (x, y, amp, t) => { R[ri] = [x, y, t, amp]; ri = (ri + 1) % 8; };
+let t0 = performance.now(), touched = false, mouse = null, lastM = [9, 9], hand = [0, 0], prev = 0;
+const toP = (e) => [(e.clientX / innerWidth - .5) * A, .5 - e.clientY / innerHeight];
+addEventListener("pointermove", (e) => { mouse = toP(e); });
+addEventListener("pointerdown", (e) => { const m = toP(e); mouse = m; if (touched) ripple(m[0], m[1], 1.1, (performance.now() - t0) / 1000); });
+addEventListener("keydown", (e) => { if (e.key === "r" || e.key === "R") { t0 = performance.now(); touched = false; ui.classList.remove("in"); B.forEach((b) => (b.s = 0)); R.forEach((r) => (r[3] = 0)); } });
+function frame(now) {
+  const t = (now - t0) / 1000, dt = Math.min(.05, t - prev > 0 ? t - prev : .016); prev = t;
+  const T = reduce ? t + 9 : t;
+  const walk = (1 - ease((T - .3) / 1.9)) * (A * .62 + .3), arm = ss(2.0, 2.75, T);
+  const hx = C[0] + (-.215 + hand[0]) * FSC, hy = C[1] + (-.075 + hand[1]) * FSC;
+  if (!touched && T > 2.72) { touched = true; ripple(hx, hy + .05 * FSC, 2.2, t); ui.classList.add("in"); B.forEach((b) => { b.x = hx; b.y = hy; b.vx = b.vy = 0; }); }
+  /* the hand leans a little towards the cursor */
+  let tx = 0, ty = 0;
+  if (mouse && touched) { tx = Math.max(-.034, Math.min(.034, (mouse[0] - hx) * .1)); ty = Math.max(-.028, Math.min(.028, (mouse[1] - hy) * .1)); }
+  hand[0] += (tx - hand[0]) * Math.min(1, dt * 3.2); hand[1] += (ty - hand[1]) * Math.min(1, dt * 3.2);
+  if (mouse && touched && Math.hypot(mouse[0] - lastM[0], mouse[1] - lastM[1]) > .11) { ripple(mouse[0], mouse[1], .32, t); lastM = mouse.slice(); }
+  const flat = new Float32Array(24);
+  B.forEach((b, i) => {
+    const h = HOME[i], since = touched ? t - (reduce ? -9 : 0) : 0;
+    if (touched) b.s += (1 - b.s) * Math.min(1, dt * (1.6 - i * .1));
+    let gx = hx + (h[0] + .014 * Math.sin(t * (.5 + i * .13) + i * 2.1)) * FSC, gy = hy + (h[1] + .014 * Math.cos(t * (.42 + i * .11) + i)) * FSC, k = 26;
+    if (mouse && touched) {
+      if (i === 1) { gx = mouse[0]; gy = mouse[1]; k = 34; }                 /* one blob comes to the cursor */
+      else { const dx = b.x - mouse[0], dy = b.y - mouse[1], d = Math.hypot(dx, dy) + 1e-4; if (d < .2) { const f = (1 - d / .2) * 1.6; b.vx += dx / d * f * dt * 4; b.vy += dy / d * f * dt * 4; } }
+    }
+    b.vx += (gx - b.x) * k * dt; b.vy += (gy - b.y) * k * dt; const dmp = Math.exp(-dt * 5.2); b.vx *= dmp; b.vy *= dmp; b.x += b.vx * dt; b.y += b.vy * dt;
+    flat[i * 3] = b.x; flat[i * 3 + 1] = b.y; flat[i * 3 + 2] = h[2] * FSC * b.s;
+  });
+  gl.uniform2f(U("uRes"), W, H); gl.uniform1f(U("uT"), t); gl.uniform1f(U("uReveal"), reduce ? 1 : ss(0, .7, t)); gl.uniform1f(U("uWalk"), walk); gl.uniform1f(U("uArm"), arm);
+  gl.uniform1f(U("uFs"), FSC); gl.uniform1f(U("uBlob"), 1); gl.uniform2f(U("uC"), C[0], C[1]); gl.uniform2f(U("uHand"), hand[0], hand[1]);
+  gl.uniform3fv(U("uB"), flat); gl.uniform4fv(U("uR"), new Float32Array(R.flat()));
+  gl.drawArrays(gl.TRIANGLES, 0, 3); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
